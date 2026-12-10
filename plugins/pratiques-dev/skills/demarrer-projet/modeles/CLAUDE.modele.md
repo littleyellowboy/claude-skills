@@ -63,4 +63,4 @@ Le build échoue si du code change sans `docs/DOCUMENTATION.md`, sans `docs/NOUV
   Le bloc est complet dans la réponse (version publiée comprise). Sans Release (tests ou doc seuls), « Tests, déploiement » = jusqu'à la fin des jobs de `main`.
 
 ## Skills
-Le plugin `pratiques-dev` (marketplace `littleyellowboy/claude-skills`) détaille ces règles : `traiter-demande` (workflow de bout en bout), `revue-securite`, `tests`, `documentation`, `publier` (CI, Release, durées), `donnees-utilisateur`. Les utiliser à chaque intervention. En cas d'écart, ce fichier prime.
+Le plugin `pratiques-dev` (marketplace `littleyellowboy/claude-skills`) détaille ces règles : `traiter-demande` (workflow de bout en bout), `revue-securite`, `tests`, `documentation`, `publier` (CI, Release, durées), `donnees-utilisateur` ; et `caveman` (réponses ultra-courtes, seulement sur demande). Les utiliser à chaque intervention. En cas d'écart, ce fichier prime.

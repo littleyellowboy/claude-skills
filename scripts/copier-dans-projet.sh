@@ -8,6 +8,14 @@ dest="${1:?chemin du projet}/.claude/skills"
 version=$(sed -n 's/.*"version": "\(.*\)".*/\1/p' "$src/plugins/pratiques-dev/.claude-plugin/plugin.json")
 commit=$(git -C "$src" rev-parse --short HEAD)
 mkdir -p "$dest"
+# Retire les skills copiés la fois précédente qui n'existent plus ici (renommés ou supprimés).
+if [ -f "$dest/SOURCE.md" ]; then
+  sed -n 's/^- `\(.*\)`$/\1/p' "$dest/SOURCE.md" | while read -r n; do
+    if [ -n "$n" ] && [ ! -d "$src/plugins/pratiques-dev/skills/$n" ]; then rm -rf "${dest:?}/$n"; fi
+  done
+fi
+# Anciens noms copiés avant que SOURCE.md liste les skills.
+[ -d "$src/plugins/pratiques-dev/skills/caveman" ] || rm -rf "$dest/caveman"
 for d in "$src"/plugins/pratiques-dev/skills/*/; do
   n=$(basename "$d")
   rm -rf "${dest:?}/$n"
@@ -18,5 +26,9 @@ cat > "$dest/SOURCE.md" <<FIN
 
 Copie des skills de https://github.com/littleyellowboy/claude-skills (pratiques-dev v$version, commit $commit).
 Pour les changer : modifier claude-skills, puis recopier avec scripts/copier-dans-projet.sh.
+Préfixe ext- = skill externe (autre auteur) ; sans préfixe = skills de l'utilisateur.
+
+Skills copiés :
+$(for d in "$src"/plugins/pratiques-dev/skills/*/; do echo "- \`$(basename "$d")\`"; done)
 FIN
 echo "$dest : $(ls -d "$dest"/*/ | wc -l) skills (v$version)"

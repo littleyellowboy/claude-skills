@@ -11,6 +11,7 @@ Le `CLAUDE.md` du repo prime sur ce skill : le lire d'abord, en entier.
 - **Le repo est la source de vérité** : code, doc, règles, maquette, notes de version. Aucune copie ailleurs.
 - **Réponses courtes, en français** : l'utilisateur lit sur téléphone.
 - **Partir de l'état réel** : `git pull` ; lire un fichier avant de le modifier, jamais le réécrire de mémoire ou à partir d'un extrait.
+- **Doute, quel qu'il soit** (demande ambiguë, choix à faire, risque, information manquante, règles qui se contredisent) : **demander à l'utilisateur avant de continuer**, par une question courte avec une proposition. Ne jamais deviner.
 - **Proposer des améliorations** brièvement, sans les coder sans accord.
 - **Décisions validées** : notées dans la doc (« choix d'interface validés ») et jamais défaites sans demander.
 - **Aucune tâche planifiée** sans accord explicite noté dans `CLAUDE.md`.

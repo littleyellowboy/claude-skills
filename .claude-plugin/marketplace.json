@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Pratiques de développement avec Claude (issues, sécurité, tests, doc, CI, durées), mises au point sur le projet Quests.",
-    "version": "1.3.0"
+    "version": "1.4.0"
   },
   "plugins": [
     {
       "name": "pratiques-dev",
       "source": "./plugins/pratiques-dev",
-      "description": "Skills : démarrer un projet, traiter une demande, revue de sécurité, tests, documentation, publier, données de l'utilisateur, caveman.",
-      "version": "1.3.0"
+      "description": "Skills : démarrer un projet, traiter une demande, revue de sécurité, tests, documentation, publier, données de l'utilisateur ; externe : ext-caveman.",
+      "version": "1.4.0"
     }
   ]
 }

@@ -1,6 +1,6 @@
 ---
-name: caveman
-description: Mode réponse ultra-courte (style « caveman ») - la réponse d'abord, plus aucun remplissage, chaque fait technique gardé (code, commandes, chemins, erreurs à l'identique). À utiliser sur /caveman, « mode caveman », « parle comme caveman », « sois bref », « moins de tokens ». Reste actif jusqu'à « stop caveman » ou « mode normal ».
+name: ext-caveman
+description: Skill externe (Julius Brussee). Mode réponse ultra-courte (style « caveman ») - la réponse d'abord, plus aucun remplissage, chaque fait technique gardé (code, commandes, chemins, erreurs à l'identique). À utiliser sur /ext-caveman, /caveman, « mode caveman », « parle comme caveman », « sois bref », « moins de tokens ». Reste actif jusqu'à « stop caveman » ou « mode normal ».
 ---
 
 # caveman

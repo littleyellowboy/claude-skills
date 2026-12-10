@@ -18,9 +18,11 @@ plugins/pratiques-dev/
     documentation/SKILL.md             DOCUMENTATION, NOUVEAUTES, NAVIGATION, doc-check
     publier/SKILL.md                   push, attente de la Release, ci-log, bloc de durées, archi CI
     donnees-utilisateur/SKILL.md       migrations, modèle unique, hors ligne, données de référence
-    caveman/                           réponses ultra-courtes, sur demande (skill tiers, voir NOTICE.md)
+    ext-caveman/                       externe : réponses ultra-courtes, sur demande (voir NOTICE.md)
 scripts/copier-dans-projet.sh          copie les skills dans .claude/skills/ d'un projet
 ```
+
+Les skills **externes** (copiés d'un autre auteur) ont le préfixe `ext-` ; les autres sont les tiens.
 
 | Ancienne section du README | Skill |
 |---|---|
@@ -31,7 +33,7 @@ scripts/copier-dans-projet.sh          copie les skills dans .claude/skills/ d'u
 | 7. Git, CI et publication, 8. Durées | `publier` |
 | 9. Données de l'utilisateur (+ données de référence) | `donnees-utilisateur` |
 | 10. Modèle de `CLAUDE.md`, vérifier un projet existant | `demarrer-projet` |
-| (skill tiers de Julius Brussee) réponses ultra-courtes | `caveman` : « /caveman » ou « mode caveman », « mode normal » pour arrêter |
+| (externe, Julius Brussee) réponses ultra-courtes | `ext-caveman` : « /ext-caveman » ou « mode caveman », « mode normal » pour arrêter |
 
 **`CLAUDE.md` et skills** : le `CLAUDE.md` du projet est toujours lu, les skills seulement quand la tâche s'y prête. Le `CLAUDE.md` reste donc **complet** (modèle dans `demarrer-projet/modeles/CLAUDE.modele.md`) ; les skills donnent le détail (commandes, formats, exemples).
 

@@ -35,6 +35,7 @@ Ensuite : une issue par demande (skill `traiter-demande`).
    - bloc de durées sans le format exact ;
    - revue de sécurité sans ses 7 points ;
    - pas de règle « attendre la Release » avant de répondre ;
-   - pas de `.claude/skills/` avec ces skills (ou copie ancienne : voir `.claude/skills/SOURCE.md`).
+   - pas de `.claude/skills/` avec ces skills (ou copie ancienne : voir `.claude/skills/SOURCE.md`) ;
+   - pas de règle « mettre à jour les skills » en début d'intervention.
 3. Résumer les écarts à l'utilisateur (liste courte), puis, avec son accord, mettre le `CLAUDE.md` à niveau en gardant ce qui est propre au projet (identifiant, clés de stockage, accords donnés, choix validés).
 4. Vérifier aussi : `docs/DOCUMENTATION.md`, `docs/NOUVEAUTES.md`, `scripts/doc-check.js`, étiquettes, CI.

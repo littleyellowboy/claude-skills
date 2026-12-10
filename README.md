@@ -39,7 +39,7 @@ scripts/copier-dans-projet.sh          copie les skills dans .claude/skills/ d'u
 
 Les sessions cloud (téléphone, claude.ai/code) ne chargent **que les skills commités dans le projet**, dans `.claude/skills/` : elles n'installent pas les plugins déclarés dans `.claude/settings.json`. Chaque projet a donc une **copie** des skills, faite par `scripts/copier-dans-projet.sh` (fichier `.claude/skills/SOURCE.md` : version copiée). La seule source reste ce repo : on ne modifie jamais la copie.
 
-**Projets équipés** (le 10/12/2026) : enhanced-todos, scores-app, catolog, yummy-app, live-translate. Rien à faire. Après chaque changement de ce repo, Claude recopie dans ces projets (voir `CLAUDE.md`).
+**Projets équipés** (le 10/12/2026) : enhanced-todos, scores-app, catolog, yummy-app, live-translate. Rien à faire : au début de chaque intervention, Claude remet à jour la copie du projet depuis ce repo (skill `traiter-demande`). Après un changement de ce repo, il recopie aussi tout de suite dans ces projets (voir `CLAUDE.md`).
 
 **Mettre un projet aux normes**, dans une session du projet :
 > Mets le projet aux normes.

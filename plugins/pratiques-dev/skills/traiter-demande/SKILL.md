@@ -20,6 +20,13 @@ Le `CLAUDE.md` du repo prime sur ce skill : le lire d'abord, en entier.
 1. **Début d'intervention**
    - Relire `CLAUDE.md`, `docs/DOCUMENTATION.md`, et `docs/NAVIGATION.md` s'il existe.
    - `git pull`.
+   - **Mettre à jour les skills** depuis `littleyellowboy/claude-skills` (repo public, seule source) :
+     ```sh
+     rm -rf /tmp/claude-skills && git clone -q --depth 1 https://github.com/littleyellowboy/claude-skills /tmp/claude-skills
+     bash /tmp/claude-skills/scripts/copier-dans-projet.sh .
+     git status --short .claude/skills
+     ```
+     Si quelque chose a changé : la session a chargé l'ancienne version, donc **relire les `SKILL.md` modifiés** dans `.claude/skills/` et appliquer la nouvelle. Commiter « Skills mis à jour (vX) » avec le reste de l'intervention, ou seul avec `[skip ci]`. Clone impossible (réseau) : le dire en une ligne et continuer avec la copie en place.
    - Lire les commentaires récents des issues :
      `gh api "repos/OWNER/REPO/issues/comments?since=DATE_ISO"`
    - Si la livraison précédente n'a pas été vérifiée : vérifier la CI et la Release (skill `publier`).

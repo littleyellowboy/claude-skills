@@ -10,6 +10,7 @@ Ces règles s'appliquent à **chaque** intervention sur ce repo, sans exception.
 1. Lire `docs/DOCUMENTATION.md` (doc complète : fonctionnement, données, choix validés, journal). C'est la seule doc de référence.
    Lire aussi `docs/NAVIGATION.md` (s'il existe) : **maquette de navigation qui fait foi** (écrans, boutons, liens, bouton retour). L'utilisateur peut la modifier depuis son téléphone : si elle diffère de l'appli, aligner l'appli dessus (après lui avoir résumé les différences). Toute évolution qui touche la navigation met ce fichier à jour dans le même commit.
 2. Partir de l'état réel du repo (`git pull`). Ne jamais réécrire un fichier de mémoire ni à partir d'un extrait : lire le fichier, puis le modifier.
+   **Mettre à jour les skills** de `.claude/skills/` depuis `littleyellowboy/claude-skills` (commandes dans le skill `traiter-demande`) ; si un skill a changé, relire son `SKILL.md` avant de continuer.
 3. **Lire les commentaires récents des issues** (`gh api "repos/<owner>/<repo>/issues/comments?since=…"`) et vérifier que la livraison précédente est bien publiée (CI, Release).
 
 ## Pendant

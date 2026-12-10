@@ -1,0 +1,49 @@
+---
+name: publier
+description: Commit, push sur main, attente de la CI GitHub Actions jusqu'à la Release, lecture des journaux d'échec (branche ci-log), et bloc de durées mesurées en fin de réponse. Décrit aussi l'architecture de CI attendue (jobs parallèles doc/unit/e2e/build, Release v1.0.N, pas de Release inutile). À utiliser à chaque livraison, pour vérifier une livraison précédente, ou pour créer ou modifier la CI.
+---
+
+# Publier
+
+## Commit et push
+- **Une seule branche : `main`** (projet solo). Pas de pull request : elles doublaient l'attente sans apporter de sécurité, puisque main ne publie que si tous les tests passent. (Si le `CLAUDE.md` du repo ou l'environnement imposent une autre branche, ils priment.)
+- Avant : `npm run check && npm run test:unit`.
+- Message **en français**, clair sur ce qui change **pour l'utilisateur**, avec `Refs #N`. Jamais de mot-clé qui ferme l'issue (`Fixes`, `Closes`).
+- **Regrouper** plusieurs demandes dans un même push. Doc seule : `[skip ci]`.
+- Noter l'heure du push : `date +%s > /tmp/t_push`.
+
+## Attendre la Release (avant de répondre)
+```sh
+SHA=$(git rev-parse HEAD)
+gh api repos/OWNER/REPO/commits/$SHA/check-runs \
+  --jq '.check_runs[] | [.name, .status, .conclusion, .started_at, .completed_at] | @tsv'
+gh api repos/OWNER/REPO/releases/latest --jq '[.tag_name, .published_at] | @tsv'
+```
+- Relancer la lecture des check-runs jusqu'à ce que tous soient `completed` (~2–3 min). **La Release prouve que tout a réussi.**
+- **Job en échec** : Claude n'a pas accès aux journaux Actions ; chaque job en échec pousse son journal sur la branche `ci-log` (`info.txt` dit quel job) :
+  `git fetch origin ci-log && git show FETCH_HEAD:info.txt`
+  Corriger et repousser **dans la même intervention**.
+- Puis mettre à jour l'issue (« Ce que j'ai fait », « Version »).
+
+## Bloc de durées (fin de chaque réponse qui livre)
+Temps **mesurés**, jamais estimés : `/tmp/t0` (début), `/tmp/t_push`, `started_at` / `completed_at` des check-runs, `published_at` de la Release.
+
+```
+Prompt à 15h27 :
+3 nouveautés, 2 corrections … 3 min
+Tests, déploiement … 2 min
+Total : 5 min (à 15h32)
+```
+- Première ligne = début → push ; deuxième = push → `published_at` ; total = début → `published_at`. Heures en heure locale de l'utilisateur.
+- La réponse part **après** la publication : version et total toujours dans la même réponse.
+- Sans Release (tests ou doc seuls) : « Tests, déploiement » = jusqu'à la fin des jobs de `main`.
+
+## Architecture de la CI (`.github/workflows/`)
+À chaque push sur `main` :
+- **En parallèle** : **doc** (`scripts/doc-check.js`), **unit** (syntaxe, unitaires, `npm audit`), **e2e** (parcours), **build** (ex. APK signé + vérification du certificat de signature contre l'empreinte attendue).
+- **release** : attend tous les jobs, puis publie la Release `v1.0.<n° de run>` avec la section du haut de `docs/NOUVEAUTES.md` (le build a déposé l'artefact, gardé 1 jour).
+- **Pas de Release** quand seuls les tests ou la doc changent (script qui compare au dernier tag les fichiers qui changent vraiment l'appli) ; un lancement à la main publie toujours.
+- **Journal d'échec** : chaque job en échec pousse son journal sur la branche `ci-log` avec `info.txt`.
+- Sécurité de la CI (skill `revue-securite`, point 6) vérifiée par un test unitaire `tests/unit/ci.test.js`, avec mutations.
+
+Ce qui a fait gagner du temps : e2e en parallèle (4 min 30 → 1 min 30), build en parallèle des tests, pas de pull request, pas de Release inutile, tests rapides seulement en local, une seule doc, demandes regroupées.

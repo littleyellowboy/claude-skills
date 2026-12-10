@@ -1,0 +1,66 @@
+# Règles de travail — <Nom du projet> (repo <owner>/<repo>)
+
+<Ce que c'est, pour qui, plateforme, en deux lignes.> <Identifiant d'appli s'il y en a un, à ne jamais changer.>
+
+**Hors ligne d'abord** (appli mobile) : tout doit marcher sans réseau. Seule la mise à jour des données externes utilise internet ; sans connexion, elle échoue avec un message clair (« pas de connexion internet ») et ne touche à rien.
+
+Ces règles s'appliquent à **chaque** intervention sur ce repo, sans exception. Les relire en entier avant de commencer.
+
+## Avant de toucher au code
+1. Lire `docs/DOCUMENTATION.md` (doc complète : fonctionnement, données, choix validés, journal). C'est la seule doc de référence.
+   Lire aussi `docs/NAVIGATION.md` (s'il existe) : **maquette de navigation qui fait foi** (écrans, boutons, liens, bouton retour). L'utilisateur peut la modifier depuis son téléphone : si elle diffère de l'appli, aligner l'appli dessus (après lui avoir résumé les différences). Toute évolution qui touche la navigation met ce fichier à jour dans le même commit.
+2. Partir de l'état réel du repo (`git pull`). Ne jamais réécrire un fichier de mémoire ni à partir d'un extrait : lire le fichier, puis le modifier.
+3. **Lire les commentaires récents des issues** (`gh api "repos/<owner>/<repo>/issues/comments?since=…"`) et vérifier que la livraison précédente est bien publiée (CI, Release).
+
+## Pendant
+- Répondre en **français, court** : l'utilisateur lit sur téléphone.
+- Un seul produit : ce repo. Ne jamais créer de nouvelle page ou de nouvel artifact non demandé.
+- **Aucune donnée de référence en dur dans le code** (listes, catalogues, libellés externes…) : elles vivent dans un repo de données séparé, construit par ses scripts ; ne jamais modifier un fichier de données à la main. <À supprimer si le projet n'a pas de données externes.>
+- **Modèle de données unique** (`<fichier du modèle>`, doc § <n>) : quand l'utilisateur demande un nouveau type d'élément, **d'abord essayer de le faire entrer dans ce modèle** (combinaison existante, ou nouvelle valeur facultative) ; si ça ne rentre pas, **en discuter avec lui (évolutivité) avant de coder**.
+- **Ne jamais perdre de données** : garder les clés de stockage (`<liste des clés>`). Toute nouvelle structure passe par une migration faite une seule fois (drapeau dans la config), avec une copie intacte des données d'avant.
+- Ne jamais changer l'identifiant d'appli ni la clé de signature (secrets GitHub du repo, jamais dans le code) : la mise à jour serait refusée.
+- Respecter les « choix d'interface validés » (doc) : ne pas les défaire sans demander.
+- **Proposer des améliorations** : si un choix ou une demande peut être mieux fait, ou si une idée utile se présente, le proposer brièvement (sans le coder sans accord).
+- Aucune tâche planifiée Claude (notifications, mises à jour automatiques) sans accord explicite. Accords déjà donnés : <aucun>.
+- **Suivi par issues GitHub** : une issue par demande dans `<owner>/<repo>` (étiquettes nouveau / changement / bug / dev / action requise), avec dans le corps : **Prompt** (les mots exacts de l'utilisateur), **Ce que j'ai fait**, **Version** (Release `v1.0.N` impactée). Les commits citent l'issue (« Refs #N ») mais **ne la ferment jamais** : c'est l'utilisateur qui clôture ; une issue clôturée = OK. S'il commente une issue (ça ne correspond pas), corriger puis mettre l'issue à jour. Pas de tableau « À valider » en fin de réponse. **Quand une action de l'utilisateur est nécessaire** (répondre, décider, tester quelque chose de précis), mettre l'étiquette « action requise » avec un commentaire qui dit quoi faire ; la retirer quand il a répondu.
+- Bug signalé : le reproduire d'abord avec les données de l'utilisateur (captures, transcript), donner la cause en une phrase, puis corriger. Si ce n'est pas un bug, le dire.
+
+## Revue de sécurité (obligatoire pour tout nouveau code)
+La sécurité est prioritaire. Chaque modification de code (appli, scripts, workflows) passe par cette revue **avant le push**, et son résultat est noté dans le journal de `docs/DOCUMENTATION.md` par une ligne « Revue de sécurité : … » (ce qui a été vérifié, ce qui a été trouvé et corrigé, risques restants). Le build échoue si cette ligne manque.
+1. **Entrées** : tout texte venant de l'utilisateur, d'un import, d'une donnée téléchargée ou du réseau est échappé avant d'entrer dans du HTML (y compris attributs, `class`, `title`). Jamais d'`innerHTML` avec une donnée non échappée, jamais d'`eval` / `new Function` / gestionnaire inline construit à partir de données.
+2. **Validation** : toute donnée externe (import, stockage, donnée téléchargée, champ de formulaire) est validée strictement (types, bornes, longueurs, listes autorisées, dates réelles, pas de clé `__proto__` / `constructor` / `prototype`) avant d'être gardée ou utilisée ; une donnée invalide ne remplace jamais une donnée valide.
+3. **Réseau** : seulement les domaines nécessaires, en HTTPS, sans identifiants (`credentials: 'omit'`), avec taille maximale et empreinte vérifiée. Toute nouvelle adresse passe par la CSP, élargie au strict minimum (jamais `*`, jamais `unsafe-eval`).
+4. **Secrets** : aucun jeton, mot de passe ou donnée personnelle dans le code, les journaux, les notifications ou un repo public. Les clés vivent uniquement dans les secrets GitHub (et une copie de secours chez l'utilisateur).
+5. **Mobile et build** : pas de nouvelle permission, activité ou fournisseur exporté sans nécessité ; actions GitHub épinglées par SHA ; permissions des workflows minimales ; aucun code tiers exécuté dans les workflows (sources externes lues comme du texte).
+6. **Dépendances** : `npm audit` sans vulnérabilité ; pas de nouvelle dépendance sans raison.
+7. **Tests de sécurité** : ajouter ou adapter un test qui prouverait la faille (injection, validation) et vérifier qu'il échoue si la protection est retirée (test de mutation).
+
+## Tests (avant chaque push : rapides en local, tout dans la CI)
+- En local avant le push : `npm run check && npm run test:unit` (~20 s). Les parcours dans le navigateur (`tests/e2e/`) tournent dans la CI à chaque push ; les lancer en local seulement pour un changement d'interface, une capture ou pour reproduire un échec. `npm test` lance tout.
+- Toute évolution ou correction ajoute ou adapte un test qui la couvre (un bug corrigé = un test qui l'aurait vu).
+- `tests/fixtures/` = copie figée des données externes, pour les tests seulement (jamais embarquée).
+- Pour un changement d'interface : regarder une capture à 400 px de large (et l'envoyer à l'utilisateur quand c'est utile).
+
+## Documentation (obligatoire à chaque changement, dans le même commit)
+1. Réécrire `docs/DOCUMENTATION.md` pour qu'il soit à jour (état et version, fonctionnement, journal daté avec la ligne « Revue de sécurité : … », nombre de tests).
+2. **Notes de version** : ajouter en haut de `docs/NOUVEAUTES.md` une section `## Titre` qui liste, pour l'utilisateur, les nouveautés visibles. La CI la copie dans la Release.
+3. `docs/NAVIGATION.md` si la navigation change ; `CLAUDE.md` si une règle validée change (avec sa date).
+
+Le build échoue si du code change sans `docs/DOCUMENTATION.md`, sans `docs/NOUVEAUTES.md` ou sans nouvelle ligne « Revue de sécurité » (`scripts/doc-check.js`). Exception rare : `[sans-doc]` dans le message de commit, seulement pour un changement sans effet visible ni nouveau code, justifié dans le message.
+
+## Publier
+- **Une seule branche : `main`** (projet solo) : tests rapides en local, puis commit et push directement sur `main`. Pas de branche ni de pull request. **Regrouper** plusieurs demandes dans un même push quand c'est possible. La doc seule peut partir avec `[skip ci]`.
+- Sur `main`, la CI lance en parallèle le contrôle de doc, les tests unitaires, les parcours et la construction ; la Release `v1.0.N` (avec ses notes) n'est publiée que si tout a réussi, et seulement si l'appli a changé.
+- **Attendre la publication avant de répondre** : après le push, suivre les check-runs de `main` jusqu'à la Release (`gh api repos/<owner>/<repo>/commits/<sha>/check-runs`, puis `releases/latest`), puis répondre avec la version publiée et le bloc de durées complet. Si un job échoue : lire le journal (branche `ci-log`, `info.txt`), corriger et repousser dans la même intervention.
+- Commits en français, message clair sur ce qui change pour l'utilisateur, « Refs #N ».
+- **Durées à chaque livraison** : en fin de réponse, ce bloc, avec des temps mesurés (`date +%s` au début et au push ; horodatages `started_at` / `completed_at` des check-runs et `published_at` de la Release), jamais estimés :
+  ```
+  Prompt à 15h27 :
+  <ce qui a été fait, ex. 3 nouveautés, 2 corrections> … 3 min
+  Tests, déploiement … 2 min
+  Total : 5 min (à 15h32)
+  ```
+  Le bloc est complet dans la réponse (version publiée comprise). Sans Release (tests ou doc seuls), « Tests, déploiement » = jusqu'à la fin des jobs de `main`.
+
+## Skills
+Le plugin `pratiques-dev` (marketplace `littleyellowboy/new-repo-instructions`) détaille ces règles : `traiter-demande` (workflow de bout en bout), `revue-securite`, `tests`, `documentation`, `publier` (CI, Release, durées), `donnees-utilisateur`. Les utiliser à chaque intervention. En cas d'écart, ce fichier prime.

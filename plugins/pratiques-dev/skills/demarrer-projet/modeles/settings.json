@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "pratiques-claude": {
+      "source": {
+        "source": "github",
+        "repo": "littleyellowboy/new-repo-instructions"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "pratiques-dev@pratiques-claude": true
+  }
+}

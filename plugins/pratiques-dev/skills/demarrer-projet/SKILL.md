@@ -1,0 +1,40 @@
+---
+name: demarrer-projet
+description: Démarrer un nouveau projet selon les pratiques maison (CLAUDE.md complet, structure, README développeurs, docs/DOCUMENTATION.md, NOUVEAUTES.md, NAVIGATION.md, tests unitaires et parcours, CI GitHub Actions, étiquettes d'issues, revue de sécurité), ou vérifier et mettre à niveau un projet existant qui ne se comporte pas comme prévu en comparant son CLAUDE.md au modèle. À utiliser pour « nouveau projet », « initialiser le repo », « mettre le projet aux normes », « vérifier le CLAUDE.md ».
+---
+
+# Démarrer (ou mettre à niveau) un projet
+
+Les modèles sont dans `modeles/` (à côté de ce fichier). Claude ne lit que le `CLAUDE.md` du repo sur lequel il travaille : c'est lui qui doit porter toutes les règles, **en version complète**.
+
+## A. Nouveau projet
+Recueillir (demander ce qui manque, en une seule question courte) : description en une phrase, `owner/repo`, plateforme (site, appli Android…), identifiant d'appli, données externes ou non, interface ou non.
+
+1. **`CLAUDE.md`** : copier `modeles/CLAUDE.modele.md` à la racine, remplacer tous les `<…>`, supprimer **seulement** ce qui ne s'applique pas (ex. « Hors ligne d'abord » pour un site, « Mobile » sans appli Android, données de référence sans données externes). Ne rien condenser.
+2. **`.claude/settings.json`** : copier `modeles/settings.json` (active ce plugin pour toutes les sessions du repo).
+3. **Structure du repo** + **`README.md` pour développeurs** (structure, commandes, CI).
+4. **Docs** : `docs/DOCUMENTATION.md` (depuis `modeles/DOCUMENTATION.modele.md`), `docs/NOUVEAUTES.md`, et `docs/NAVIGATION.md` s'il y a une interface.
+5. **Tests** : `tests/unit/`, `tests/e2e/` avec `outils.js`, `tests/fixtures/`, scripts npm (skill `tests`).
+6. **CI** et `scripts/doc-check.js` selon l'architecture du skill `publier`, sécurisée selon le skill `revue-securite` (point 6), avec `tests/unit/ci.test.js`.
+7. **Étiquettes d'issues** :
+   ```sh
+   for l in "nouveau:0e8a16" "changement:1d76db" "bug:d73a4a" "dev:5319e7" "action requise:b60205"; do
+     gh api repos/OWNER/REPO/labels -f name="${l%%:*}" -f color="${l##*:}" || true
+   done
+   ```
+8. **Revue de sécurité** de l'ensemble, notée dans le journal.
+9. Publier (skill `publier`) et répondre court, en français, avec le bloc de durées.
+
+Ensuite : une issue par demande (skill `traiter-demande`).
+
+## B. Projet existant qui ne répond pas comme prévu
+1. Lire son `CLAUDE.md` et le comparer **section par section** à `modeles/CLAUDE.modele.md`.
+2. Écarts habituels à chercher :
+   - fichier absent ;
+   - ancienne version condensée ;
+   - bloc de durées sans le format exact ;
+   - revue de sécurité sans ses 7 points ;
+   - pas de règle « attendre la Release » avant de répondre ;
+   - pas de `.claude/settings.json` qui active le plugin.
+3. Résumer les écarts à l'utilisateur (liste courte), puis, avec son accord, mettre le `CLAUDE.md` à niveau en gardant ce qui est propre au projet (identifiant, clés de stockage, accords donnés, choix validés).
+4. Vérifier aussi : `docs/DOCUMENTATION.md`, `docs/NOUVEAUTES.md`, `scripts/doc-check.js`, étiquettes, CI.

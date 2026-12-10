@@ -32,24 +32,24 @@ plugins/pratiques-dev/
 
 **`CLAUDE.md` et skills** : le `CLAUDE.md` du projet est toujours lu, les skills seulement quand la tâche s'y prête. Le `CLAUDE.md` reste donc **complet** (modèle dans `demarrer-projet/modeles/CLAUDE.modele.md`) ; les skills donnent le détail (commandes, formats, exemples).
 
-## Installer
+## Installer (depuis le téléphone)
 
-**Claude Code (CLI, desktop, web)** — une fois :
+Les skills arrivent dans un projet par son fichier `.claude/settings.json` (copie de `plugins/pratiques-dev/skills/demarrer-projet/modeles/settings.json`) : chaque session ouverte sur ce projet, sur téléphone comme ailleurs, les charge toute seule. Ce repo est public pour que ça marche partout.
+
+**Projet existant** : rien à faire s'il a déjà `.claude/settings.json` (enhanced-todos, scores-app, catolog, yummy-app, live-translate : fait le 10/12/2026). Pour le mettre aussi aux normes, dans une session du projet :
+> Mets le projet aux normes.
+
+**Projet existant sans le fichier**, ou **nouveau projet** (repo vide créé sur GitHub), dans une session du projet :
+> Nouveau projet : (une phrase). Ajoute .claude/settings.json qui active pratiques-dev@pratiques-claude (marketplace GitHub littleyellowboy/claude-skills), puis démarre le projet.
+
+(Pour un projet existant : remplacer « Nouveau projet : … » et « démarre le projet » par « mets le projet aux normes ».) Dès la session suivante, une demande normale suffit : les skills se déclenchent seuls.
+
+**Sur un ordinateur** (Claude Code), pour les avoir dans tous les projets :
 ```
-/plugin marketplace add littleyellowboy/new-repo-instructions
+/plugin marketplace add littleyellowboy/claude-skills
 /plugin install pratiques-dev@pratiques-claude
 ```
-Les skills s'appellent ensuite `/pratiques-dev:traiter-demande`, etc., ou se déclenchent seuls.
-
-**Par projet** (recommandé, aussi pour les sessions cloud) : le skill `demarrer-projet` dépose `.claude/settings.json` (copie de `modeles/settings.json`), qui déclare la marketplace et active le plugin pour quiconque ouvre le repo. Le repo étant privé, la session doit avoir accès à GitHub ; sinon, solution de repli : copier `plugins/pratiques-dev/skills/*` dans `.claude/skills/` du projet.
-
-**claude.ai (appli, téléphone)** : zipper un dossier de skill (ex. `revue-securite/`) et l'importer dans les réglages de claude.ai (section Skills).
-
-## Démarrer un projet
-
-> Nouveau projet : (description en une phrase). Repo : (owner/repo) (privé). Utilise le skill demarrer-projet, puis applique CLAUDE.md à chaque intervention. On avancera petit à petit, une issue par demande. Réponds-moi en français, court (je lis sur téléphone).
-
-Projet existant qui ne répond pas comme Quests : « Vérifie ce projet avec le skill demarrer-projet ».
+Mise à jour : `/plugin marketplace update pratiques-claude`.
 
 ## Faire évoluer les skills
 

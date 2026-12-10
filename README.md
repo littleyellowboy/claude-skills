@@ -19,6 +19,8 @@ plugins/pratiques-dev/
     publier/SKILL.md                   push, attente de la Release, ci-log, bloc de durées, archi CI
     donnees-utilisateur/SKILL.md       migrations, modèle unique, hors ligne, données de référence
     ext-caveman/                       externe : réponses ultra-courtes, sur demande (voir NOTICE.md)
+    ext-frontend-design/               externe (Anthropic) : direction visuelle, refonte d'interface
+    ext-ux-designer/                   externe : audit UX/accessibilité, conception d'écrans (copie partielle)
 scripts/copier-dans-projet.sh          copie les skills dans .claude/skills/ d'un projet
 ```
 
@@ -33,6 +35,8 @@ Les skills **externes** (copiés d'un autre auteur) ont le préfixe `ext-` ; les
 | 7. Git, CI et publication, 8. Durées | `publier` |
 | 9. Données de l'utilisateur (+ données de référence) | `donnees-utilisateur` |
 | 10. Modèle de `CLAUDE.md`, vérifier un projet existant | `demarrer-projet` |
+| (externe, Anthropic) direction visuelle d'une interface | `ext-frontend-design` |
+| (externe, Szilárd Hajba) audit UX et accessibilité | `ext-ux-designer` |
 | (externe, Julius Brussee) réponses ultra-courtes | `ext-caveman` : « /ext-caveman » ou « mode caveman », « mode normal » pour arrêter |
 
 **`CLAUDE.md` et skills** : le `CLAUDE.md` du projet est toujours lu, les skills seulement quand la tâche s'y prête. Le `CLAUDE.md` reste donc **complet** (modèle dans `demarrer-projet/modeles/CLAUDE.modele.md`) ; les skills donnent le détail (commandes, formats, exemples).

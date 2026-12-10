@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Copie les skills de ce repo dans .claude/skills/ d'un projet (seul endroit que
+# les sessions cloud chargent). Remplace les skills de ce repo, laisse les autres.
+# Usage : scripts/copier-dans-projet.sh /chemin/du/projet
+set -euo pipefail
+src="$(cd "$(dirname "$0")/.." && pwd)"
+dest="${1:?chemin du projet}/.claude/skills"
+version=$(sed -n 's/.*"version": "\(.*\)".*/\1/p' "$src/plugins/pratiques-dev/.claude-plugin/plugin.json")
+commit=$(git -C "$src" rev-parse --short HEAD)
+mkdir -p "$dest"
+for d in "$src"/plugins/pratiques-dev/skills/*/; do
+  n=$(basename "$d")
+  rm -rf "${dest:?}/$n"
+  cp -R "$d" "$dest/$n"
+done
+cat > "$dest/SOURCE.md" <<FIN
+# Skills copiés — ne pas modifier ici
+
+Copie des skills de https://github.com/littleyellowboy/claude-skills (pratiques-dev v$version, commit $commit).
+Pour les changer : modifier claude-skills, puis recopier avec scripts/copier-dans-projet.sh.
+FIN
+echo "$dest : $(ls -d "$dest"/*/ | wc -l) skills (v$version)"

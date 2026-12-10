@@ -9,4 +9,5 @@ Ce repo contient le plugin `pratiques-dev` (marketplace `pratiques-claude`). Il 
 - **Skill tiers** : copié dans `skills/<nom>/` (jamais de marketplace tierce dans les projets), sans hooks ni code exécuté, avec sa licence et un `NOTICE.md` (origine, commit, modifications). Lu en entier avant d'être copié.
 - Les modèles s'appellent `*.modele.md` (jamais `CLAUDE.md` : il serait lu comme règles de ce repo).
 - À chaque changement : monter la version dans `plugins/pratiques-dev/.claude-plugin/plugin.json` **et** `.claude-plugin/marketplace.json`, puis `claude plugin validate .`.
+- **Puis recopier dans les projets équipés** (les sessions cloud ne chargent que `.claude/skills/` du projet) : `scripts/copier-dans-projet.sh <projet>` pour chacun, commit « Skills mis à jour (vX) [skip ci] » sur `main`. Projets équipés : enhanced-todos, scores-app, catolog, yummy-app, live-translate.
 - Toute nouvelle règle vient d'un choix validé par l'utilisateur ; la dater dans le modèle de `CLAUDE.md`.

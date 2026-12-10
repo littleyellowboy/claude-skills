@@ -11,7 +11,7 @@ Les modèles sont dans `modeles/` (à côté de ce fichier). Claude ne lit que l
 Recueillir (demander ce qui manque, en une seule question courte) : description en une phrase, `owner/repo`, plateforme (site, appli Android…), identifiant d'appli, données externes ou non, interface ou non.
 
 1. **`CLAUDE.md`** : copier `modeles/CLAUDE.modele.md` à la racine, remplacer tous les `<…>`, supprimer **seulement** ce qui ne s'applique pas (ex. « Hors ligne d'abord » pour un site, « Mobile » sans appli Android, données de référence sans données externes). Ne rien condenser.
-2. **`.claude/settings.json`** : copier `modeles/settings.json` (active ce plugin pour toutes les sessions du repo).
+2. **Skills dans le projet** : si `.claude/skills/` ne contient pas encore ces skills, les copier depuis le repo public `littleyellowboy/claude-skills` (`git clone --depth 1`, puis son `scripts/copier-dans-projet.sh` avec le chemin du projet). Les sessions cloud ne chargent que les skills commités dans le projet.
 3. **Structure du repo** + **`README.md` pour développeurs** (structure, commandes, CI).
 4. **Docs** : `docs/DOCUMENTATION.md` (depuis `modeles/DOCUMENTATION.modele.md`), `docs/NOUVEAUTES.md`, et `docs/NAVIGATION.md` s'il y a une interface.
 5. **Tests** : `tests/unit/`, `tests/e2e/` avec `outils.js`, `tests/fixtures/`, scripts npm (skill `tests`).
@@ -35,6 +35,6 @@ Ensuite : une issue par demande (skill `traiter-demande`).
    - bloc de durées sans le format exact ;
    - revue de sécurité sans ses 7 points ;
    - pas de règle « attendre la Release » avant de répondre ;
-   - pas de `.claude/settings.json` qui active le plugin.
+   - pas de `.claude/skills/` avec ces skills (ou copie ancienne : voir `.claude/skills/SOURCE.md`).
 3. Résumer les écarts à l'utilisateur (liste courte), puis, avec son accord, mettre le `CLAUDE.md` à niveau en gardant ce qui est propre au projet (identifiant, clés de stockage, accords donnés, choix validés).
 4. Vérifier aussi : `docs/DOCUMENTATION.md`, `docs/NOUVEAUTES.md`, `scripts/doc-check.js`, étiquettes, CI.

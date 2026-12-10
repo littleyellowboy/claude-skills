@@ -11,7 +11,7 @@ plugins/pratiques-dev/
   skills/
     demarrer-projet/                   nouveau projet, ou mise à niveau d'un projet existant
       SKILL.md
-      modeles/                         CLAUDE.md complet, DOCUMENTATION, NOUVEAUTES, NAVIGATION, settings.json
+      modeles/                         CLAUDE.md complet, DOCUMENTATION, NOUVEAUTES, NAVIGATION
     traiter-demande/SKILL.md           workflow de bout en bout, issues, bugs, principes
     revue-securite/SKILL.md            les 8 points + ligne « Revue de sécurité » du journal
     tests/SKILL.md                     unitaires, parcours 400 px, mutation, captures
@@ -19,6 +19,7 @@ plugins/pratiques-dev/
     publier/SKILL.md                   push, attente de la Release, ci-log, bloc de durées, archi CI
     donnees-utilisateur/SKILL.md       migrations, modèle unique, hors ligne, données de référence
     caveman/                           réponses ultra-courtes, sur demande (skill tiers, voir NOTICE.md)
+scripts/copier-dans-projet.sh          copie les skills dans .claude/skills/ d'un projet
 ```
 
 | Ancienne section du README | Skill |
@@ -36,22 +37,23 @@ plugins/pratiques-dev/
 
 ## Installer (depuis le téléphone)
 
-Les skills arrivent dans un projet par son fichier `.claude/settings.json` (copie de `plugins/pratiques-dev/skills/demarrer-projet/modeles/settings.json`) : chaque session ouverte sur ce projet, sur téléphone comme ailleurs, les charge toute seule. Ce repo est public pour que ça marche partout.
+Les sessions cloud (téléphone, claude.ai/code) ne chargent **que les skills commités dans le projet**, dans `.claude/skills/` : elles n'installent pas les plugins déclarés dans `.claude/settings.json`. Chaque projet a donc une **copie** des skills, faite par `scripts/copier-dans-projet.sh` (fichier `.claude/skills/SOURCE.md` : version copiée). La seule source reste ce repo : on ne modifie jamais la copie.
 
-**Projet existant** : rien à faire s'il a déjà `.claude/settings.json` (enhanced-todos, scores-app, catolog, yummy-app, live-translate : fait le 10/12/2026). Pour le mettre aussi aux normes, dans une session du projet :
+**Projets équipés** (le 10/12/2026) : enhanced-todos, scores-app, catolog, yummy-app, live-translate. Rien à faire. Après chaque changement de ce repo, Claude recopie dans ces projets (voir `CLAUDE.md`).
+
+**Mettre un projet aux normes**, dans une session du projet :
 > Mets le projet aux normes.
 
-**Projet existant sans le fichier**, ou **nouveau projet** (repo vide créé sur GitHub), dans une session du projet :
-> Nouveau projet : (une phrase). Ajoute .claude/settings.json qui active pratiques-dev@pratiques-claude (marketplace GitHub littleyellowboy/claude-skills), puis démarre le projet.
+**Nouveau projet ou projet pas encore équipé** (repo créé sur GitHub), dans une session du projet :
+> Nouveau projet : (une phrase). Copie les skills de github.com/littleyellowboy/claude-skills dans .claude/skills avec son script copier-dans-projet.sh, puis démarre le projet.
 
-(Pour un projet existant : remplacer « Nouveau projet : … » et « démarre le projet » par « mets le projet aux normes ».) Dès la session suivante, une demande normale suffit : les skills se déclenchent seuls.
+Puis l'ajouter à la liste ci-dessus et dans `CLAUDE.md`.
 
-**Sur un ordinateur** (Claude Code), pour les avoir dans tous les projets :
+**Sur un ordinateur** (Claude Code en local), le plugin s'installe aussi pour tous les projets :
 ```
 /plugin marketplace add littleyellowboy/claude-skills
 /plugin install pratiques-dev@pratiques-claude
 ```
-Mise à jour : `/plugin marketplace update pratiques-claude`.
 
 ## Faire évoluer les skills
 

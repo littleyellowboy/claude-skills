@@ -79,7 +79,7 @@ h2 { font-size: var(--taille-petit); font-weight: 500; color: var(--graphite); m
 /* Panneau coloré : l'élément dominant (score, total, minuteur…) */
 .ch-panneau { border-radius: var(--rayon-grand); padding: 14px 12px; color: #FFFFFF; background: var(--serie-1); }
 .ch-panneau .chiffre { font-size: var(--taille-chiffre); }
-.ch-panneau button { min-height: 44px; border: 0; border-radius: var(--rayon-pilule); background: rgba(255,255,255,.16); color: #FFFFFF; font-weight: 600; }
+.ch-panneau button { min-height: 44px; border: 0; border-radius: var(--rayon-pilule); background: rgba(255,255,255,.16); color: #FFFFFF; font-size: 1.2rem; font-weight: 600; }   /* grand texte : le voile descend le contraste à ~4.2:1 */
 
 /* États */
 .ch-vide { color: var(--graphite); padding: var(--e6) 0; }

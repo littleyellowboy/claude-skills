@@ -1,6 +1,6 @@
 {
   "name": "pratiques-dev",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Pratiques de développement avec Claude : démarrer un projet, traiter une demande de bout en bout, revue de sécurité, tests, documentation, publication avec durées mesurées, données de l'utilisateur.",
   "author": {
     "name": "littleyellowboy"

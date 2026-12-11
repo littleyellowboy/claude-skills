@@ -37,7 +37,7 @@ Le `CLAUDE.md` du repo prime sur ce skill : le lire d'abord, en entier.
 4. **Revue de sécurité** (skill `revue-securite`), notée dans le journal de la doc.
 5. **Doc dans le même commit** (skill `documentation`).
 6. **Tests rapides en local** (syntaxe + unitaires, ~20 s). Parcours navigateur en local seulement pour un changement d'interface, une capture ou un échec à reproduire.
-7. **Capture d'écran** à 400 px de large pour tout changement d'interface ; avant / après côte à côte pour une retouche visuelle. L'envoyer à l'utilisateur. Changement d'interface : **audit avec le skill `ext-ux-designer`** sur la capture et le code, défauts corrigés avant le push.
+7. **Capture d'écran** à 400 px de large pour tout changement d'interface ; avant / après côte à côte pour une retouche visuelle. L'envoyer à l'utilisateur. Changement d'interface : il suit la **charte commune** (skill `charte-ui`) ; **audit avec le skill `ext-ux-designer`** sur la capture et le code, défauts corrigés avant le push.
 8. **Commit + push sur `main`**, message en français, « Refs #N » (skill `publier`).
 9. **Attendre la CI jusqu'à la Release**, puis répondre avec la version publiée et le bloc de durées. Job en échec : lire le journal (branche `ci-log`), corriger, repousser dans la même intervention.
 10. **Mettre à jour l'issue** : « Ce que j'ai fait », « Version ».

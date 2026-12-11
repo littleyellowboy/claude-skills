@@ -1,0 +1,86 @@
+/* Charte commune « encre et papier » — à copier tel quel dans chaque appli (ne pas modifier ici dans un projet :
+   la source est le skill charte-ui de littleyellowboy/claude-skills). Choisie par l'utilisateur le 11/12/2026.
+   L'appli fixe seulement son accent, dans son propre CSS, après ce fichier :
+   :root { --accent-clair: #2160C4; --accent-sombre: #7EA8F0; } */
+
+@font-face { font-family: 'Barlow'; font-weight: 400; font-display: swap; src: url(polices/Barlow400.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 500; font-display: swap; src: url(polices/Barlow500.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 600; font-display: swap; src: url(polices/Barlow600.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 600; font-display: swap; src: url(polices/BarlowCondensed600.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700; font-display: swap; src: url(polices/BarlowCondensed700.woff2) format('woff2'); }
+
+:root {
+  color-scheme: light dark;
+  /* Couleurs de base (clair) */
+  --papier: #F5F6F8; --surface: #FFFFFF; --encre: #161A23; --graphite: #5A6172;
+  --trait: #DADFE7; --bord-champ: #7C8494;
+  --ok: #1E7A45; --danger: #B42318; --attention: #8A5A00;
+  --accent-clair: #161A23; --accent-sombre: #E8EAEE;   /* remplacés par l'appli */
+  --accent: var(--accent-clair); --sur-accent: #FFFFFF;
+  /* Couleurs de série (joueurs, catégories, graphiques) : texte blanc dessus, contraste ≥ 5.7:1 */
+  --serie-1: #2B5BA8; --serie-2: #B23A2B; --serie-3: #24734A; --serie-4: #43385A; --serie-5: #8A5A12; --serie-6: #0E6B73;
+  /* Typographie */
+  --police-texte: 'Barlow', system-ui, sans-serif;
+  --police-titre: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+  --taille-texte: 17px; --taille-petit: .9rem; --taille-titre: 2.1rem; --taille-chiffre: 5.6rem;
+  /* Espacements (échelle de 4 px), rayons, durées */
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 20px; --e6: 24px; --e8: 32px;
+  --rayon: 12px; --rayon-grand: 18px; --rayon-pilule: 999px;
+  --duree: 180ms;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papier: #14171D; --surface: #1C2028; --encre: #E8EAEE; --graphite: #A3AAB8;
+    --trait: #2C323C; --bord-champ: #6B7383;
+    --ok: #6FCF97; --danger: #FF8A7A; --attention: #F2C46B;
+    --accent: var(--accent-sombre); --sur-accent: #14171D;
+  }
+}
+
+/* Base */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: var(--papier); color: var(--encre); font-family: var(--police-texte); font-size: var(--taille-texte); line-height: 1.45; }
+button, input, select, textarea { font: inherit; color: inherit; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+h1 { font-family: var(--police-titre); font-weight: 700; font-size: var(--taille-titre); margin: 0; }
+h2 { font-size: var(--taille-petit); font-weight: 500; color: var(--graphite); margin: var(--e6) 0 var(--e1); }   /* jamais en capitales */
+.chiffre { font-family: var(--police-titre); font-weight: 700; font-variant-numeric: tabular-nums; line-height: .95; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+
+/* En-tête : titre sur le papier, pas de barre colorée */
+.ch-entete { display: flex; align-items: center; gap: var(--e2); padding: max(var(--e3), env(safe-area-inset-top)) var(--e5) var(--e2); }
+.ch-retour { min-width: 44px; min-height: 44px; margin-left: -12px; border: 0; background: none; font-size: 2rem; line-height: 1; cursor: pointer; }
+.ch-page { padding: var(--e2) var(--e5) max(var(--e5), env(safe-area-inset-bottom)); max-width: 640px; margin: 0 auto; }
+
+/* Boutons : un seul principal par écran */
+.ch-bouton { min-height: 48px; padding: var(--e3) var(--e4); border: 1px solid var(--trait); border-radius: var(--rayon); background: var(--surface); cursor: pointer; font-weight: 500; transition: transform var(--duree); }
+.ch-bouton:active { transform: scale(.98); }
+.ch-bouton:disabled { opacity: .45; cursor: default; }
+.ch-bouton.principal { background: var(--accent); color: var(--sur-accent); border-color: transparent; font-weight: 600; }
+.ch-bouton.danger { color: var(--danger); }
+
+/* Listes en lignes (pas de cartes identiques) */
+.ch-ligne { display: block; width: 100%; padding: 15px 0; border: 0; border-bottom: 1px solid var(--trait); background: none; text-align: left; font-size: 1.15rem; font-weight: 500; cursor: pointer; }
+.ch-ligne small { display: block; color: var(--graphite); font-size: .95rem; font-weight: 400; }
+
+/* Bloc à reprendre / mis en avant : encre pleine */
+.ch-avant { display: block; width: 100%; padding: 18px 20px; border: 0; border-radius: var(--rayon-grand); background: var(--encre); color: var(--papier); text-align: left; cursor: pointer; }
+.ch-avant strong { display: block; font-family: var(--police-titre); font-size: 1.6rem; font-weight: 700; }
+@media (prefers-color-scheme: dark) { .ch-avant { background: var(--surface); color: var(--encre); box-shadow: inset 0 0 0 1px var(--trait); } .ch-avant strong { color: var(--accent); } }
+
+/* Champs : libellé au-dessus, jamais le placeholder seul */
+.ch-champ { display: block; margin-bottom: var(--e3); }
+.ch-champ > span { display: block; font-size: var(--taille-petit); color: var(--graphite); margin-bottom: var(--e1); }
+.ch-champ input, .ch-champ select, .ch-champ textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--bord-champ); border-radius: 10px; background: var(--surface); font-size: 1rem; }
+.ch-erreur { color: var(--danger); font-weight: 500; }
+
+/* Panneau coloré : l'élément dominant (score, total, minuteur…) */
+.ch-panneau { border-radius: var(--rayon-grand); padding: 14px 12px; color: #FFFFFF; background: var(--serie-1); }
+.ch-panneau .chiffre { font-size: var(--taille-chiffre); }
+.ch-panneau button { min-height: 44px; border: 0; border-radius: var(--rayon-pilule); background: rgba(255,255,255,.16); color: #FFFFFF; font-weight: 600; }
+
+/* États */
+.ch-vide { color: var(--graphite); padding: var(--e6) 0; }
+.ch-etiquette { display: inline-block; padding: 2px 10px; border-radius: var(--rayon-pilule); background: var(--trait); font-size: var(--taille-petit); font-weight: 500; }

@@ -18,11 +18,14 @@ plugins/pratiques-dev/
     documentation/SKILL.md             DOCUMENTATION, NOUVEAUTES, NAVIGATION, doc-check
     publier/SKILL.md                   push, attente de la Release, ci-log, bloc de durées, archi CI
     donnees-utilisateur/SKILL.md       migrations, modèle unique, hors ligne, données de référence
+    charte-ui/                         charte graphique commune « encre et papier » (CSS, polices, Flutter, aperçu)
     ext-caveman/                       externe : réponses ultra-courtes, sur demande (voir NOTICE.md)
     ext-frontend-design/               externe (Anthropic) : direction visuelle, refonte d'interface
     ext-ux-designer/                   externe : audit UX/accessibilité, conception d'écrans (copie partielle)
 scripts/copier-dans-projet.sh          copie les skills dans .claude/skills/ d'un projet
 ```
+
+La **charte commune** (`charte-ui`) donne le même style à toutes les applis, avec un accent par appli (choix du 11/12/2026).
 
 Les skills **externes** (copiés d'un autre auteur) ont le préfixe `ext-` ; les autres sont les tiens.
 
@@ -35,6 +38,7 @@ Les skills **externes** (copiés d'un autre auteur) ont le préfixe `ext-` ; les
 | 7. Git, CI et publication, 8. Durées | `publier` |
 | 9. Données de l'utilisateur (+ données de référence) | `donnees-utilisateur` |
 | 10. Modèle de `CLAUDE.md`, vérifier un projet existant | `demarrer-projet` |
+| Charte graphique commune « encre et papier » | `charte-ui` |
 | (externe, Anthropic) direction visuelle d'une interface | `ext-frontend-design` |
 | (externe, Szilárd Hajba) audit UX et accessibilité | `ext-ux-designer` |
 | (externe, Julius Brussee) réponses ultra-courtes | `ext-caveman` : « /ext-caveman » ou « mode caveman », « mode normal » pour arrêter |

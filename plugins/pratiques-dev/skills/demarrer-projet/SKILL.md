@@ -13,17 +13,18 @@ Recueillir (demander ce qui manque, en une seule question courte) : description 
 1. **`CLAUDE.md`** : copier `modeles/CLAUDE.modele.md` à la racine, remplacer tous les `<…>`, supprimer **seulement** ce qui ne s'applique pas (ex. « Hors ligne d'abord » pour un site, « Mobile » sans appli Android, données de référence sans données externes). Ne rien condenser.
 2. **Skills dans le projet** : si `.claude/skills/` ne contient pas encore ces skills, les copier depuis le repo public `littleyellowboy/claude-skills` (`git clone --depth 1`, puis son `scripts/copier-dans-projet.sh` avec le chemin du projet). Les sessions cloud ne chargent que les skills commités dans le projet.
 3. **Structure du repo** + **`README.md` pour développeurs** (structure, commandes, CI).
-4. **Docs** : `docs/DOCUMENTATION.md` (depuis `modeles/DOCUMENTATION.modele.md`), `docs/NOUVEAUTES.md`, et `docs/NAVIGATION.md` s'il y a une interface.
-5. **Tests** : `tests/unit/`, `tests/e2e/` avec `outils.js`, `tests/fixtures/`, scripts npm (skill `tests`).
-6. **CI** et `scripts/doc-check.js` selon l'architecture du skill `publier`, sécurisée selon le skill `revue-securite` (point 6), avec `tests/unit/ci.test.js`.
-7. **Étiquettes d'issues** :
+4. **Interface** (s'il y en a une) : appliquer la charte commune (skill `charte-ui`) dès le départ ; demander à l'utilisateur l'accent de l'appli et l'ajouter à la table de la charte.
+5. **Docs** : `docs/DOCUMENTATION.md` (depuis `modeles/DOCUMENTATION.modele.md`), `docs/NOUVEAUTES.md`, et `docs/NAVIGATION.md` s'il y a une interface.
+6. **Tests** : `tests/unit/`, `tests/e2e/` avec `outils.js`, `tests/fixtures/`, scripts npm (skill `tests`).
+7. **CI** et `scripts/doc-check.js` selon l'architecture du skill `publier`, sécurisée selon le skill `revue-securite` (point 6), avec `tests/unit/ci.test.js`.
+8. **Étiquettes d'issues** :
    ```sh
    for l in "nouveau:0e8a16" "changement:1d76db" "bug:d73a4a" "dev:5319e7" "action requise:b60205"; do
      gh api repos/OWNER/REPO/labels -f name="${l%%:*}" -f color="${l##*:}" || true
    done
    ```
-8. **Revue de sécurité** de l'ensemble, notée dans le journal.
-9. Publier (skill `publier`) et répondre court, en français, avec le bloc de durées.
+9. **Revue de sécurité** de l'ensemble, notée dans le journal.
+10. Publier (skill `publier`) et répondre court, en français, avec le bloc de durées.
 
 Ensuite : une issue par demande (skill `traiter-demande`).
 
@@ -36,6 +37,7 @@ Ensuite : une issue par demande (skill `traiter-demande`).
    - revue de sécurité sans ses 7 points ;
    - pas de règle « attendre la Release » avant de répondre ;
    - pas de `.claude/skills/` avec ces skills (ou copie ancienne : voir `.claude/skills/SOURCE.md`) ;
-   - pas de règle « mettre à jour les skills » en début d'intervention.
+   - pas de règle « mettre à jour les skills » en début d'intervention ;
+   - interface pas encore alignée sur la charte commune (skill `charte-ui`).
 3. Résumer les écarts à l'utilisateur (liste courte), puis, avec son accord, mettre le `CLAUDE.md` à niveau en gardant ce qui est propre au projet (identifiant, clés de stockage, accords donnés, choix validés).
 4. Vérifier aussi : `docs/DOCUMENTATION.md`, `docs/NOUVEAUTES.md`, `scripts/doc-check.js`, étiquettes, CI.

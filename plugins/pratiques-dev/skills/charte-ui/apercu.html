@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aperçu de la charte</title>
+<link rel="stylesheet" href="charte.css">
+<style>
+  /* Accent de démonstration : chaque appli met le sien */
+  :root { --accent-clair: #2160C4; --accent-sombre: #7EA8F0; }
+  .rangee { display: flex; gap: var(--e3); } .rangee > * { flex: 1; }
+  .grille { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grille .ch-panneau:nth-child(2) { background: var(--serie-2); } .grille .ch-panneau:nth-child(3) { background: var(--serie-3); } .grille .ch-panneau:nth-child(4) { background: var(--serie-4); }
+  .pas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header class="ch-entete"><button class="ch-retour" type="button" aria-label="Retour">‹</button><h1>Aperçu de la charte</h1></header>
+<main class="ch-page">
+  <button class="ch-avant" type="button"><strong>Reprendre : Magic Commander</strong>Alice 35 · Bastien 23 · Chloé 0</button>
+  <h2>Liste en lignes</h2>
+  <button class="ch-ligne" type="button">Volleyball<small>2 équipes, sets en 25</small></button>
+  <button class="ch-ligne" type="button">Gérer les joueurs<small>Alice, Bastien, Chloé, David</small></button>
+  <h2>Champ</h2>
+  <label class="ch-champ"><span>Nom du joueur</span><input value="Chloé"></label>
+  <p class="ch-erreur">« Chloé » existe déjà.</p>
+  <h2>Boutons</h2>
+  <div class="rangee"><button class="ch-bouton" type="button">Annuler</button><button class="ch-bouton principal" type="button">Enregistrer</button></div>
+  <h2>Panneaux (élément dominant)</h2>
+  <div class="grille">
+    <div class="ch-panneau">Alice<div class="chiffre">35</div><div class="pas"><button type="button">−1</button><button type="button">+1</button></div></div>
+    <div class="ch-panneau">Bastien<div class="chiffre">23</div><div class="pas"><button type="button">−1</button><button type="button">+1</button></div></div>
+  </div>
+  <h2>États</h2>
+  <p class="ch-vide">Aucune partie terminée. Lancez-en une ci-dessus.</p>
+  <span class="ch-etiquette">Hors ligne</span>
+</main>
+</body>
+</html>

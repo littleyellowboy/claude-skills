@@ -1,0 +1,61 @@
+---
+name: charte-ui
+description: Charte graphique commune à toutes les applis de l'utilisateur, style « encre et papier » - couleurs (clair et sombre), polices Barlow et Barlow Condensed embarquées, espacements, composants (en-tête, boutons, lignes de liste, champs, panneaux colorés), un accent propre à chaque appli, version Flutter. À utiliser pour tout changement d'interface, toute nouvelle appli ou nouvel écran, et pour aligner une appli existante sur la charte.
+---
+
+# Charte commune « encre et papier »
+
+Choisie par l'utilisateur le 11/12/2026 : **même base partout, un accent par appli**. Elle prime sur les goûts du moment et sur le skill `ext-frontend-design`, qui sert seulement à la décliner ou à la faire évoluer (avec accord). Audit de chaque écran avec `ext-ux-designer`.
+
+## Principes
+1. **Encre sur papier** : fond papier neutre, texte encre, aligné à gauche. Pas de barre d'en-tête colorée : le titre (Barlow Condensed) est posé sur le papier.
+2. **Une seule audace par écran** : l'élément dominant (score, total, plat du jour…) porte la couleur et les gros chiffres ; tout le reste reste calme.
+3. **Listes en lignes**, séparées par un trait fin, pas de cartes identiques empilées. Une carte seulement quand elle regroupe vraiment quelque chose.
+4. **Pas d'étiquettes en capitales**, pas d'emoji à la place d'icônes, pas de dégradés décoratifs.
+5. **Un seul bouton principal par écran** (accent plein) ; les autres en bordure.
+6. **Accessibilité intégrée** : texte ≥ 17 px, contraste ≥ 4.5:1 (vérifié pour toutes les couleurs ci-dessous), cibles ≥ 44 px, focus visible, `touch-action: manipulation`, encoche (`safe-area`), mouvement réduit respecté, la couleur n'est jamais le seul signal.
+7. **Clair et sombre** suivent le réglage du téléphone.
+
+## Couleurs
+| Rôle | Clair | Sombre |
+|---|---|---|
+| Papier (fond) | `#F5F6F8` | `#14171D` |
+| Surface (champ, bouton secondaire) | `#FFFFFF` | `#1C2028` |
+| Encre (texte) | `#161A23` | `#E8EAEE` |
+| Graphite (texte secondaire) | `#5A6172` | `#A3AAB8` |
+| Trait (séparateur) | `#DADFE7` | `#2C323C` |
+| Bord de champ (≥ 3:1) | `#7C8494` | `#6B7383` |
+| OK / Danger / Attention | `#1E7A45` / `#B42318` / `#8A5A00` | `#6FCF97` / `#FF8A7A` / `#F2C46B` |
+| Série 1–6 (joueurs, catégories, graphiques ; texte blanc) | `#2B5BA8` `#B23A2B` `#24734A` `#43385A` `#8A5A12` `#0E6B73` | identiques |
+
+**Accent par appli** (boutons principaux, liens, focus) :
+| Appli | Clair | Sombre |
+|---|---|---|
+| Quests (enhanced-todos) | `#2160C4` | `#7EA8F0` |
+| catolog | `#B4372F` | `#F08A7E` |
+| yummy-app | `#42624F` | `#8FC09E` |
+| scores-app | encre `#161A23` (les couleurs de série font le reste) | `#E8EAEE` |
+| live-translate | `#0E6B73` | `#5CC2CB` |
+Nouvelle appli : choisir un accent qui tient 4.5:1 sur le papier et sous du texte blanc, le demander à l'utilisateur, l'ajouter ici.
+
+## Typographie
+- **Barlow Condensed** 600/700 : titres d'écran, gros chiffres (`.chiffre`, chiffres tabulaires).
+- **Barlow** 400/500/600 : tout le reste. Taille de base 17 px, petit texte 0.9 rem minimum.
+- Polices **embarquées** dans l'appli (dossier `polices/` de ce skill, licence OFL à copier avec) : jamais de Google Fonts ni de CDN (hors ligne, CSP).
+
+## Appliquer à une appli web (HTML/CSS)
+1. Copier `charte.css` et `polices/` (avec `OFL.txt`) dans le dossier web de l'appli ; charger `charte.css` **avant** le CSS de l'appli.
+2. Dans le CSS de l'appli : `:root { --accent-clair: …; --accent-sombre: …; }` (table ci-dessus).
+3. CSP : ajouter `font-src 'self'` (et rien d'autre).
+4. Remplacer les couleurs, polices et tailles en dur de l'appli par les variables de `charte.css` ; utiliser ses composants (`ch-entete`, `ch-bouton`, `ch-ligne`, `ch-avant`, `ch-champ`, `ch-panneau`…) ou faire pointer les classes existantes sur les mêmes variables.
+5. Garder la structure, la navigation (`docs/NAVIGATION.md`) et les « choix d'interface validés » : la charte change l'apparence, pas le fonctionnement.
+6. Captures avant / après à 400 px, clair **et** sombre, audit `ext-ux-designer`, envoi à l'utilisateur.
+7. Doc : noter dans `docs/DOCUMENTATION.md` (choix validés) « Charte commune encre et papier (skill charte-ui), accent … ».
+
+**Quests** : la charte commune devient la charte **par défaut** ; les 9 chartes existantes (Pokédex, Nuit…) restent au choix dans Paramètres > Apparence. Un utilisateur qui en avait choisi une la garde.
+
+## Appliquer à une appli Flutter
+Voir `flutter.md` (thème Material 3 avec les mêmes valeurs et les polices en assets).
+
+## Faire évoluer la charte
+Une évolution (nouvelle couleur, nouveau composant) se fait **dans ce skill** (repo `claude-skills`), avec accord de l'utilisateur, puis est recopiée dans toutes les applis. Jamais de variante locale dans un projet. `apercu.html` montre tous les composants : le capturer après chaque évolution.

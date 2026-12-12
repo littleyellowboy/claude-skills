@@ -18,11 +18,14 @@ SHA=$(git rev-parse HEAD)
 gh api repos/OWNER/REPO/commits/$SHA/check-runs \
   --jq '.check_runs[] | [.name, .status, .conclusion, .started_at, .completed_at] | @tsv'
 gh api repos/OWNER/REPO/releases/latest --jq '[.tag_name, .published_at] | @tsv'
+# Lien de téléchargement direct de l'APK (s'il y en a un) :
+gh api repos/OWNER/REPO/releases/latest --jq '.assets[] | select(.name | endswith(".apk")) | .browser_download_url'
 ```
 - Relancer la lecture des check-runs jusqu'à ce que tous soient `completed` (~2–3 min). **La Release prouve que tout a réussi.**
 - **Job en échec** : Claude n'a pas accès aux journaux Actions ; chaque job en échec pousse son journal sur la branche `ci-log` (`info.txt` dit quel job) :
   `git fetch origin ci-log && git show FETCH_HEAD:info.txt`
   Corriger et repousser **dans la même intervention**.
+- **Nouvel APK publié** : donner dans la réponse le **lien de téléchargement direct** de l'APK (`browser_download_url`, de la forme `https://github.com/OWNER/REPO/releases/download/v1.0.N/<appli>-v1.0.N.apk`), pour que l'utilisateur le télécharge depuis son téléphone. Le lien vient de la Release elle-même, jamais reconstruit à la main. Pas de nouvel APK (pas de Release) : le dire. (Règle du 12/12/2026.)
 - Puis mettre à jour l'issue (« Ce que j'ai fait », « Version »).
 
 ## Bloc de durées (fin de chaque réponse qui livre)

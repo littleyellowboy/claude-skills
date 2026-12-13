@@ -18,7 +18,7 @@ plugins/pratiques-dev/
     documentation/SKILL.md             DOCUMENTATION, NOUVEAUTES, NAVIGATION, doc-check
     publier/SKILL.md                   push, attente de la Release, ci-log, bloc de durées, archi CI
     donnees-utilisateur/SKILL.md       migrations, modèle unique, hors ligne, données de référence
-    charte-ui/                         charte graphique commune « encre et papier » (CSS, polices, Flutter, aperçu)
+    charte-ui/                         charte graphique commune « encre et papier » (CSS, fenêtre de confirmation, polices, Flutter, aperçu)
     ext-caveman/                       externe : réponses ultra-courtes, sur demande (voir NOTICE.md)
     ext-frontend-design/               externe (Anthropic) : direction visuelle, refonte d'interface
     ext-ux-designer/                   externe : audit UX/accessibilité, conception d'écrans (copie partielle)

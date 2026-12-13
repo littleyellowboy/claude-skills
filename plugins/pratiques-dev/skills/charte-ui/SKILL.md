@@ -1,6 +1,6 @@
 ---
 name: charte-ui
-description: Charte graphique commune à toutes les applis de l'utilisateur, style « encre et papier » - couleurs (clair et sombre), polices Barlow et Barlow Condensed embarquées, espacements, composants (en-tête, boutons, lignes de liste, champs, panneaux colorés), un accent propre à chaque appli, version Flutter. À utiliser pour tout changement d'interface, toute nouvelle appli ou nouvel écran, et pour aligner une appli existante sur la charte.
+description: Charte graphique commune à toutes les applis de l'utilisateur, style « encre et papier » - couleurs (clair et sombre), polices Barlow et Barlow Condensed embarquées, espacements, composants (en-tête, boutons, lignes de liste, champs, panneaux colorés, fenêtre de confirmation qui remplace alert et confirm natifs), un accent propre à chaque appli, version Flutter. À utiliser pour tout changement d'interface, toute nouvelle appli ou nouvel écran, et pour aligner une appli existante sur la charte.
 ---
 
 # Charte commune « encre et papier »
@@ -15,6 +15,15 @@ Choisie par l'utilisateur le 11/12/2026 : **même base partout, un accent par ap
 5. **Un seul bouton principal par écran** (accent plein) ; les autres en bordure.
 6. **Accessibilité intégrée** : texte ≥ 17 px, contraste ≥ 4.5:1 (vérifié pour toutes les couleurs ci-dessous), cibles ≥ 44 px, focus visible, `touch-action: manipulation`, encoche (`safe-area`), mouvement réduit respecté, la couleur n'est jamais le seul signal.
 7. **Clair et sombre** suivent le réglage du téléphone.
+8. **Jamais de fenêtre native** (`alert()`, `confirm()`, `prompt()`, `AlertDialog` Material brut) : toujours la fenêtre de la charte ci-dessous. (Choix de l'utilisateur du 13/12/2026.)
+
+## Fenêtre de confirmation / d'information
+- Web : `dialogue.js` (à côté de ce fichier, à copier tel quel avec `charte.css`) ; styles `.ch-dialogue` dans `charte.css`. Flutter : `demander()` dans `flutter.md`.
+- `await demander(message, { titre, oui, non, danger })` → `true` seulement sur le bouton d'action ; `await informer(message, { titre, ok })`.
+- Rédaction : **titre = la question** (« Supprimer cette partie ? »), message = la conséquence (« Elle sera retirée de l'historique, sans retour possible. »), bouton d'action = **le verbe** (« Supprimer », « Terminer »), jamais « OK / Oui » quand un verbe existe.
+- Comportement : `<dialog>` modal (`role="alertdialog"`, titre et message reliés par `aria-labelledby` / `aria-describedby`) ; téléphone : posée en bas, boutons sous le pouce ; écran large (≥ 600 px) : au centre. Échap, retour Android, clic sur le fond ou « Annuler » = non. `danger: true` → bouton rouge et focus sur « Annuler ». Texte par `textContent` seulement.
+- Dans l'appli : fermer les fenêtres ouvertes à chaque changement d'écran (`for (const d of document.querySelectorAll('dialog[open]')) d.close();`), pour qu'aucune réponse n'agisse sur un autre écran. Les actions qui attendent la réponse deviennent `async`.
+- Ajouter `dialogue.js` à la liste de cache du service worker. Tests de parcours : un dialogue natif = erreur (`page.on('dialog')`) ; tester Échap, fond, Annuler, action, focus.
 
 ## Couleurs
 | Rôle | Clair | Sombre |
@@ -47,7 +56,7 @@ Nouvelle appli : choisir un accent qui tient 4.5:1 sur le papier et sous du text
 1. Copier `charte.css` et `polices/` (avec `OFL.txt`) dans le dossier web de l'appli ; charger `charte.css` **avant** le CSS de l'appli.
 2. Dans le CSS de l'appli : `:root { --accent-clair: …; --accent-sombre: …; }` (table ci-dessus).
 3. CSP : ajouter `font-src 'self'` (et rien d'autre).
-4. Remplacer les couleurs, polices et tailles en dur de l'appli par les variables de `charte.css` ; utiliser ses composants (`ch-entete`, `ch-bouton`, `ch-ligne`, `ch-avant`, `ch-champ`, `ch-panneau`…) ou faire pointer les classes existantes sur les mêmes variables.
+4. Remplacer les couleurs, polices et tailles en dur de l'appli par les variables de `charte.css` ; utiliser ses composants (`ch-entete`, `ch-bouton`, `ch-ligne`, `ch-avant`, `ch-champ`, `ch-panneau`…) ou faire pointer les classes existantes sur les mêmes variables. Copier aussi `dialogue.js` et remplacer chaque `alert()` / `confirm()` / `prompt()`.
 5. Garder la structure, la navigation (`docs/NAVIGATION.md`) et les « choix d'interface validés » : la charte change l'apparence, pas le fonctionnement.
 6. Captures avant / après à 400 px, clair **et** sombre, audit `ext-ux-designer`, envoi à l'utilisateur.
 7. Doc : noter dans `docs/DOCUMENTATION.md` (choix validés) « Charte commune encre et papier (skill charte-ui), accent … ».

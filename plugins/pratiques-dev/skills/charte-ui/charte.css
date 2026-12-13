@@ -84,3 +84,16 @@ h2 { font-size: var(--taille-petit); font-weight: 500; color: var(--graphite); m
 /* États */
 .ch-vide { color: var(--graphite); padding: var(--e6) 0; }
 .ch-etiquette { display: inline-block; padding: 2px 10px; border-radius: var(--rayon-pilule); background: var(--trait); font-size: var(--taille-petit); font-weight: 500; }
+
+/* Fenêtre de confirmation / d'information (dialogue.js) : remplace confirm() et alert() natifs, jamais ceux-ci.
+   Téléphone : posée en bas, boutons sous le pouce ; écran large : au centre. */
+.ch-dialogue { width: min(100vw - 2 * var(--e3), 440px); max-height: 85dvh; overflow: auto; margin: auto auto max(var(--e3), env(safe-area-inset-bottom)); padding: var(--e5); border: 0; border-radius: var(--rayon-grand); background: var(--papier); color: var(--encre); box-shadow: 0 10px 40px rgba(0, 0, 0, .35); }
+.ch-dialogue[open] { animation: ch-dialogue-entree var(--duree) ease-out; }
+.ch-dialogue::backdrop { background: rgba(0, 0, 0, .55); }
+.ch-dialogue h2 { margin: 0 0 var(--e2); color: var(--encre); font-family: var(--police-titre); font-size: 1.7rem; font-weight: 700; line-height: 1.1; }
+.ch-dialogue p { margin: 0 0 var(--e5); font-size: 1.1rem; overflow-wrap: anywhere; }
+.ch-dialogue-actions { display: flex; gap: var(--e2); }
+.ch-dialogue-actions .ch-bouton { flex: 1; }
+.ch-bouton.principal.danger { background: var(--danger); color: var(--papier); }
+@media (min-width: 600px) { .ch-dialogue { margin: auto; } }
+@keyframes ch-dialogue-entree { from { opacity: 0; transform: translateY(16px); } }

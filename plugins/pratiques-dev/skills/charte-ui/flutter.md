@@ -71,3 +71,34 @@ class Charte {
 ```
 
 Mêmes principes que le SKILL.md : titre sur le fond (pas d'AppBar colorée), listes en `ListTile` séparées par `Divider`, un seul `FilledButton` par écran, cibles 48 dp.
+
+## Fenêtre de confirmation
+Jamais d'`AlertDialog` brut : même fenêtre que sur le web, en bas de l'écran, titre = la question, bouton = le verbe.
+```dart
+/// true seulement si l'utilisateur touche le bouton d'action (fond, retour, Annuler = false).
+Future<bool> demander(BuildContext context, String message,
+    {String? titre, String oui = 'OK', String non = 'Annuler', bool danger = false}) async {
+  final c = Theme.of(context).colorScheme;
+  final r = await showModalBottomSheet<bool>(
+    context: context, useSafeArea: true, backgroundColor: c.surface,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+    builder: (context) => Padding(
+      padding: const EdgeInsets.all(20),
+      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+        if (titre != null) Text(titre, style: const TextStyle(fontFamily: 'BarlowCondensed', fontWeight: FontWeight.w700, fontSize: 28)),
+        const SizedBox(height: 8),
+        Text(message, style: const TextStyle(fontSize: 18)),
+        const SizedBox(height: 20),
+        Row(children: [
+          Expanded(child: OutlinedButton(autofocus: danger, onPressed: () => Navigator.pop(context, false), child: Text(non))),
+          const SizedBox(width: 8),
+          Expanded(child: FilledButton(autofocus: !danger,
+              style: danger ? FilledButton.styleFrom(backgroundColor: c.error, foregroundColor: c.onError) : null,
+              onPressed: () => Navigator.pop(context, true), child: Text(oui))),
+        ]),
+      ]),
+    ),
+  );
+  return r ?? false;
+}
+```

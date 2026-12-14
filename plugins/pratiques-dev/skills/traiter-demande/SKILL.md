@@ -37,10 +37,10 @@ Le `CLAUDE.md` du repo prime sur ce skill : le lire d'abord, en entier.
 4. **Revue de sécurité** (skill `revue-securite`), notée dans le journal de la doc.
 5. **Doc dans le même commit** (skill `documentation`).
 6. **Tests rapides en local** (syntaxe + unitaires, ~20 s). Parcours navigateur en local seulement pour un changement d'interface, une capture ou un échec à reproduire.
-7. **Capture d'écran** à 400 px de large pour tout changement d'interface ; avant / après côte à côte pour une retouche visuelle. L'envoyer à l'utilisateur. Changement d'interface : il suit la **charte commune** (skill `charte-ui`) ; **audit avec le skill `ext-ux-designer`** sur la capture et le code, défauts corrigés avant le push.
+7. **Capture d'écran** à 400 px de large pour tout changement d'interface ; avant / après côte à côte pour une retouche visuelle. L'envoyer à l'utilisateur et la joindre à l'issue (voir plus bas). Changement d'interface : il suit la **charte commune** (skill `charte-ui`) ; **audit avec le skill `ext-ux-designer`** sur la capture et le code, défauts corrigés avant le push.
 8. **Commit + push sur `main`**, message en français, « Refs #N » (skill `publier`).
 9. **Attendre la CI jusqu'à la Release**, puis répondre avec la version publiée et le bloc de durées. Job en échec : lire le journal (branche `ci-log`), corriger, repousser dans la même intervention.
-10. **Mettre à jour l'issue** : « Ce que j'ai fait », « Version ».
+10. **Mettre à jour l'issue** : « Ce que j'ai fait », « Tests », « Captures », « Version ».
 
 **Regrouper** plusieurs demandes dans un même push quand c'est possible : une seule attente de CI.
 
@@ -54,14 +54,34 @@ Le `CLAUDE.md` du repo prime sur ce skill : le lire d'abord, en entier.
   ## Ce que j'ai fait
   (ce qui a changé, pour l'utilisateur ; cause en une phrase si c'est un bug)
 
+  ## Tests
+  (les tests ajoutés ou adaptés pour cette nouveauté ou ce bug : fichier et ce qu'ils vérifient ;
+   pour un bug, le test qui l'aurait vu et s'il échoue sans la correction)
+
+  ## Captures
+  (avant / après quand l'interface change, voir « Captures dans une issue »)
+
   ## Version
   v1.0.N
   ```
+- **Tests** et **Captures** (règle du 14/12/2026) : la section « Tests » est remplie dès qu'un test touche la nouveauté ou le bug ; sinon, dire pourquoi il n'y en a pas. La section « Captures » est remplie quand c'est pertinent (changement visible, bug d'affichage) ; sinon, l'enlever.
 - Créer : `gh api repos/OWNER/REPO/issues -f title=… -f body=… -f "labels[]=bug"`.
 - Les commits citent l'issue (`Refs #N`) mais **ne la ferment jamais** : l'utilisateur clôture. **Issue clôturée = validée.**
 - L'utilisateur **commente** une issue (ça ne correspond pas) : corriger, puis mettre l'issue à jour (commentaire + version).
 - **Action requise** : quand l'utilisateur doit répondre, décider ou tester quelque chose de précis, poser l'étiquette `action requise` avec un commentaire qui dit exactement quoi faire ; la retirer dès qu'il a répondu.
 - Pas de tableau « à valider » en fin de réponse : les issues ouvertes suffisent (l'utilisateur les suit dans un tableau GitHub Project, ajout automatique des issues du repo).
+
+## Captures dans une issue
+L'API GitHub ne permet pas d'envoyer une image dans une issue : les captures vont sur la branche **`captures`** du repo (jamais fusionnée, comme `ci-log`), rangées par issue, puis sont affichées par lien. Sans toucher à la copie de travail :
+```sh
+D=$(mktemp -d) && git worktree add -q --detach "$D" && cd "$D"
+if git fetch -q origin captures 2>/dev/null; then git checkout -q -B captures FETCH_HEAD
+else git checkout -q --orphan captures && git rm -rqf .; fi
+mkdir -p issue-N && cp /chemin/avant-apres.png issue-N/
+git add issue-N && git commit -qm "Captures de l'issue #N [skip ci]" && git push -q origin captures
+cd - && git worktree remove --force "$D"
+```
+Dans le corps de l'issue : `![Avant / après](https://github.com/OWNER/REPO/blob/captures/issue-N/avant-apres.png?raw=true)`. Repo privé : l'image ne s'affiche que connecté à GitHub.
 
 ## Bug signalé
 1. Le **reproduire d'abord** avec les données réelles (captures, transcript).

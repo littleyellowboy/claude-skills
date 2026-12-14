@@ -6,7 +6,7 @@ description: Commit, push sur main, attente de la CI GitHub Actions jusqu'à la 
 # Publier
 
 ## Commit et push
-- **Une seule branche : `main`** (projet solo). Pas de pull request : elles doublaient l'attente sans apporter de sécurité, puisque main ne publie que si tous les tests passent. (Si le `CLAUDE.md` du repo ou l'environnement imposent une autre branche, ils priment.)
+- **Une seule branche : `main`** (projet solo ; seules exceptions, les branches techniques `ci-log` et `captures`, jamais fusionnées). Pas de pull request : elles doublaient l'attente sans apporter de sécurité, puisque main ne publie que si tous les tests passent. (Si le `CLAUDE.md` du repo ou l'environnement imposent une autre branche, ils priment.)
 - Avant : `npm run check && npm run test:unit`.
 - Message **en français**, clair sur ce qui change **pour l'utilisateur**, avec `Refs #N`. Jamais de mot-clé qui ferme l'issue (`Fixes`, `Closes`).
 - **Regrouper** plusieurs demandes dans un même push. Doc seule : `[skip ci]`.
@@ -26,7 +26,7 @@ gh api repos/OWNER/REPO/releases/latest --jq '.assets[] | select(.name | endswit
   `git fetch origin ci-log && git show FETCH_HEAD:info.txt`
   Corriger et repousser **dans la même intervention**.
 - **Nouvel APK publié** : donner dans la réponse le **lien de téléchargement direct** de l'APK (`browser_download_url`, de la forme `https://github.com/OWNER/REPO/releases/download/v1.0.N/<appli>-v1.0.N.apk`), pour que l'utilisateur le télécharge depuis son téléphone. Le lien vient de la Release elle-même, jamais reconstruit à la main. Pas de nouvel APK (pas de Release) : le dire. (Règle du 12/12/2026.)
-- Puis mettre à jour l'issue (« Ce que j'ai fait », « Version »).
+- Puis mettre à jour l'issue (« Ce que j'ai fait », « Tests », « Captures », « Version » : skill `traiter-demande`).
 
 ## Bloc de durées (fin de chaque réponse qui livre)
 Temps **mesurés**, jamais estimés : `/tmp/t0` (début), `/tmp/t_push`, `started_at` / `completed_at` des check-runs, `published_at` de la Release.

@@ -49,4 +49,19 @@ Total : 5 min (à 15h32)
 - **Journal d'échec** : chaque job en échec pousse son journal sur la branche `ci-log` avec `info.txt`.
 - Sécurité de la CI (skill `revue-securite`, point 6) vérifiée par un test unitaire `tests/unit/ci.test.js`, avec mutations.
 
+## Signature des APK Android (noms communs à toutes les applis)
+Une clé fixe par appli, pour que chaque version s'installe **par-dessus** la précédente (une autre clé = « appli non installée », il faut désinstaller). Mêmes noms partout (règle de l'utilisateur du 14/12/2026, reprise de Quests) :
+| Quoi | Nom |
+|---|---|
+| Secret GitHub : keystore PKCS12 en base64 | `KEYSTORE_B64` |
+| Secret GitHub : mot de passe (keystore et clé, le même) | `KEYSTORE_PASSWORD` |
+| Variable d'environnement du build : chemin du keystore décodé | `KEYSTORE_FILE` (`$RUNNER_TEMP/release.jks`) |
+| Variable d'environnement du build : mot de passe | `KEYSTORE_PASSWORD` |
+| Empreinte SHA-256 attendue du certificat (publique, commitée) | `signature-sha256.txt` (`android/` s'il est dans le dépôt, sinon à la racine) |
+
+- Les secrets ne servent qu'au job build, en variables d'environnement ; jamais affichés (pas d'`echo`, pas de `set -x`) ; le keystore est décodé dans `$RUNNER_TEMP` (`tr -d ' \r\n' | base64 -d`) et supprimé après le build. Gradle lit `KEYSTORE_FILE` et `KEYSTORE_PASSWORD` dans l'environnement : jamais de mot de passe dans un fichier.
+- Après le build : `apksigner verify --print-certs`, tous les signataires doivent avoir l'empreinte de `signature-sha256.txt`, sinon échec.
+- Nouvelle clé : la générer hors du dépôt (`keytool -genkeypair -storetype PKCS12 -keyalg RSA -keysize 4096`, alias = nom de l'appli), la remettre à l'utilisateur (copie de secours + les 2 secrets à ajouter : Claude ne peut pas écrire les secrets), puis l'effacer. Ne **jamais** la changer ensuite (skill `donnees-utilisateur`).
+- Applis : Quests et Live Translate suivent ces noms ; catolog utilise encore `CATOLOG_KEYSTORE_B64`, `CATOLOG_KEYSTORE_PASSWORD`, `CATOLOG_KEY_PASSWORD` (à aligner avec l'utilisateur : il doit recréer les secrets sous les nouveaux noms).
+
 Ce qui a fait gagner du temps : e2e en parallèle (4 min 30 → 1 min 30), build en parallèle des tests, pas de pull request, pas de Release inutile, tests rapides seulement en local, une seule doc, demandes regroupées.

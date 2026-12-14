@@ -1,6 +1,6 @@
 ---
 name: charte-ui
-description: Charte graphique commune à toutes les applis de l'utilisateur, style « encre et papier » - couleurs (clair et sombre), polices Barlow et Barlow Condensed embarquées, espacements, composants (en-tête, boutons, lignes de liste, champs, panneaux colorés, fenêtre de confirmation qui remplace alert et confirm natifs), un accent propre à chaque appli, version Flutter. À utiliser pour tout changement d'interface, toute nouvelle appli ou nouvel écran, et pour aligner une appli existante sur la charte.
+description: Charte graphique commune à toutes les applis de l'utilisateur, style « encre et papier » - couleurs (clair et sombre), polices Barlow et Barlow Condensed embarquées, espacements, composants (en-tête, boutons, lignes de liste, champs, panneaux colorés, fenêtre de confirmation qui remplace alert et confirm natifs), icône d'appli commune (fond encre, traits papier, un seul trait d'accent), un accent propre à chaque appli, version Flutter. À utiliser pour tout changement d'interface, toute nouvelle appli, nouvel écran ou nouveau logo, et pour aligner une appli existante sur la charte.
 ---
 
 # Charte commune « encre et papier »
@@ -46,6 +46,14 @@ Choisie par l'utilisateur le 11/12/2026 : **même base partout, un accent par ap
 | scores-app | encre `#161A23` (les couleurs de série font le reste) | `#E8EAEE` |
 | live-translate | `#0E6B73` | `#5CC2CB` |
 Nouvelle appli : choisir un accent qui tient 4.5:1 sur le papier et sous du texte blanc, le demander à l'utilisateur, l'ajouter ici.
+
+## Icône d'appli
+Même famille pour toutes les applis (comme Scores et catolog ; choix de l'utilisateur du 14/12/2026) :
+- **Fond encre `#161A23`**, en clair comme en sombre. Carré à coins arrondis (`rx` 112 sur 512) pour les aperçus ; PNG d'écran d'accueil **pleins** (sans coins transparents) : Android et iPhone découpent leur forme, des coins transparents laissent un liseré.
+- **Pictogramme au trait** : traits papier `#F5F6F8`, épaisseur 34 sur 512, bouts et angles arrondis, sans remplissage, ombre ni dégradé.
+- **Un seul trait d'accent**, dans l'accent **sombre** de l'appli (table ci-dessus ; scores-app : `#FF8A7A`) : l'élément qui « agit » (le trait qui barre les bâtons, le livre penché, la ligne qui s'écrit). Tout le reste en papier.
+- Dessin dans un carré de 512, centré, lisible à 48 px. Icône adaptative Android : fond = encre, premier plan = même dessin réduit à 0,15 et décalé de 15,6 dans 108 dp (zone sûre des masques ronds).
+- Source unique : un SVG dans le dépôt ; les PNG en sont régénérés après chaque retouche.
 
 ## Typographie
 - **Barlow Condensed** 600/700 : titres d'écran, gros chiffres (`.chiffre`, chiffres tabulaires).

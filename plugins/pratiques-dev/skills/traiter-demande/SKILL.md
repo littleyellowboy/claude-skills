@@ -40,7 +40,7 @@ Le `CLAUDE.md` du repo prime sur ce skill : le lire d'abord, en entier.
 7. **Capture d'écran** à 400 px de large pour tout changement d'interface ; avant / après côte à côte pour une retouche visuelle. L'envoyer à l'utilisateur et la joindre à l'issue (voir plus bas). Changement d'interface : il suit la **charte commune** (skill `charte-ui`) ; **audit avec le skill `ext-ux-designer`** sur la capture et le code, défauts corrigés avant le push.
 8. **Commit + push sur `main`**, message en français, « Refs #N » (skill `publier`).
 9. **Attendre la CI jusqu'à la Release**, puis répondre avec la version publiée et le bloc de durées. Job en échec : lire le journal (branche `ci-log`), corriger, repousser dans la même intervention.
-10. **Mettre à jour l'issue** : « Ce que j'ai fait », « Tests », « Captures », « Version ».
+10. **Mettre à jour l'issue** : « Ce que j'ai fait », « Tests », « Captures », « Version », et la version dans le titre : `[v1.0.N] Titre` (règle du 15/12/2026).
 
 **Regrouper** plusieurs demandes dans un même push quand c'est possible : une seule attente de CI.
 

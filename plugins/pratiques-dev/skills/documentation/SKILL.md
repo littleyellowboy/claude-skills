@@ -23,8 +23,9 @@ Revue de sécurité : … (voir skill revue-securite)
 ## Notes de version (docs/NOUVEAUTES.md)
 ```
 ## Notes sur les objectifs
-- Chaque objectif peut maintenant avoir une note.
+- Chaque objectif peut maintenant avoir une note ([#12](https://github.com/OWNER/REPO/issues/12)).
 ```
+Chaque ligne **renvoie à son issue** par un lien complet `[#N](https://github.com/OWNER/REPO/issues/N)` (la Release s'affiche aussi hors de GitHub, où `#N` seul n'est pas un lien). (Règle du 15/12/2026.)
 
 ## Contrôle automatique
 `scripts/doc-check.js`, job « doc » de la CI : si du code change sans `docs/DOCUMENTATION.md`, sans `docs/NOUVEAUTES.md` ou sans nouvelle ligne `Revue de sécurité :`, le build échoue.

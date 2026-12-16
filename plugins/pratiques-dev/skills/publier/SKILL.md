@@ -28,6 +28,9 @@ gh api repos/OWNER/REPO/releases/latest --jq '.assets[] | select(.name | endswit
 - **Nouvel APK publié** : donner dans la réponse le **lien de téléchargement direct** de l'APK (`browser_download_url`, de la forme `https://github.com/OWNER/REPO/releases/download/v1.0.N/<appli>-v1.0.N.apk`), pour que l'utilisateur le télécharge depuis son téléphone. Le lien vient de la Release elle-même, jamais reconstruit à la main. Pas de nouvel APK (pas de Release) : le dire. (Règle du 12/12/2026.)
 - Puis mettre à jour l'issue (« Ce que j'ai fait », « Tests », « Captures », « Version » : skill `traiter-demande`) et **mettre la version dans son titre** : `[v1.0.N] Titre` (une version plus récente remplace l'ancienne : `[v1.0.M] Titre`). Les notes de la Release renvoient à chaque issue (skill `documentation`). (Règle du 15/12/2026.)
 
+## Pas vérifié (fin de chaque réponse qui livre)
+Juste avant le bloc de durées, une ligne **« Pas vérifié : … »** : ce qui n'a pas été vérifié (ex. pas testé sur téléphone, rendu sur iOS non vu) et les risques restants, en une ou deux lignes ; « Pas vérifié : rien » si tout l'a été. (Règle du 16/12/2026, idée reprise de ponytail.)
+
 ## Bloc de durées (fin de chaque réponse qui livre)
 Temps **mesurés**, jamais estimés : `/tmp/t0` (début), `/tmp/t_push`, `started_at` / `completed_at` des check-runs, `published_at` de la Release.
 

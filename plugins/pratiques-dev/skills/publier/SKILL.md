@@ -22,8 +22,12 @@ gh api repos/OWNER/REPO/releases/latest --jq '[.tag_name, .published_at] | @tsv'
 gh api repos/OWNER/REPO/releases/latest --jq '.assets[] | select(.name | endswith(".apk")) | .browser_download_url'
 ```
 - Relancer la lecture des check-runs jusqu'à ce que tous soient `completed` (~2–3 min). **La Release prouve que tout a réussi.**
-- **Job en échec** : Claude n'a pas accès aux journaux Actions ; chaque job en échec pousse son journal sur la branche `ci-log` (`info.txt` dit quel job) :
-  `git fetch origin ci-log && git show FETCH_HEAD:info.txt`
+- **Job en échec** : lire d'abord le **journal complet du job**, qui contient aussi les étapes des actions (ex. démarrage d'un émulateur) :
+  ```sh
+  J=$(gh api repos/OWNER/REPO/actions/runs/RUN_ID/jobs --jq '.jobs[] | select(.conclusion=="failure") | .id')
+  gh api repos/OWNER/REPO/actions/jobs/$J/logs | grep -n -i "error\|fatal\|fail" | head
+  ```
+  À défaut, chaque job en échec pousse son journal sur la branche `ci-log` (`info.txt` dit quel job) : `git fetch origin ci-log && git show FETCH_HEAD:info.txt`. (Règle du 17/12/2026 : le journal complet a montré la vraie cause d'un échec, absente de `ci-log`.)
   Corriger et repousser **dans la même intervention**.
 - **Nouvel APK publié** : donner dans la réponse le **lien de téléchargement direct** de l'APK (`browser_download_url`, de la forme `https://github.com/OWNER/REPO/releases/download/v1.0.N/<appli>-v1.0.N.apk`), pour que l'utilisateur le télécharge depuis son téléphone. Le lien vient de la Release elle-même, jamais reconstruit à la main. Pas de nouvel APK (pas de Release) : le dire. (Règle du 12/12/2026.)
 - Puis mettre à jour l'issue (« Ce que j'ai fait », « Tests », « Captures », « Version » : skill `traiter-demande`) et **mettre la version dans son titre** : `[v1.0.N] Titre` (une version plus récente remplace l'ancienne : `[v1.0.M] Titre`). Les notes de la Release renvoient à chaque issue (skill `documentation`). (Règle du 15/12/2026.)

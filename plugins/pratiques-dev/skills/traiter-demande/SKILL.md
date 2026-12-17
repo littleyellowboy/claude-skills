@@ -30,6 +30,9 @@ Le `CLAUDE.md` du repo prime sur ce skill : le lire d'abord, en entier.
      Si quelque chose a changé : la session a chargé l'ancienne version, donc **relire les `SKILL.md` modifiés** dans `.claude/skills/` et appliquer la nouvelle. Commiter « Skills mis à jour (vX) » avec le reste de l'intervention, ou seul avec `[skip ci]`. Clone impossible (réseau) : le dire en une ligne et continuer avec la copie en place.
    - Lire les commentaires récents des issues :
      `gh api "repos/OWNER/REPO/issues/comments?since=DATE_ISO"`
+   - Lire les **alertes de sécurité des dépendances** (Dependabot), si elles sont activées sur le repo :
+     `gh api "repos/OWNER/REPO/dependabot/alerts?state=open" --jq '.[] | [.security_advisory.severity, .dependency.package.name, .security_advisory.summary] | @tsv'`
+     Une alerte ouverte se corrige dans l'intervention (mise à jour de la dépendance, avec ses tests), ou se signale à l'utilisateur. Réponse « disabled » : rien à faire (l'utilisateur les active dans Settings → Code security). (Règle du 17/12/2026.)
    - Si la livraison précédente n'a pas été vérifiée : vérifier la CI et la Release (skill `publier`).
    - Démarrer le chrono : `date +%s > /tmp/t0`.
 2. **Issue** : une par demande (voir plus bas).

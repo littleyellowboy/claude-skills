@@ -48,7 +48,9 @@ Le `CLAUDE.md` du repo prime sur ce skill : le lire d'abord, en entier.
 **Regrouper** plusieurs demandes dans un même push quand c'est possible : une seule attente de CI.
 
 ## Issues GitHub
-- **Une issue par demande.** Étiquettes : `nouveau`, `changement`, `bug`, `dev`, `action requise` (rouge).
+- **Une issue par demande.** Étiquettes : `nouveau`, `changement`, `bug`, `dev`, `action requise` (rouge), `en cours` (jaune).
+- **Issue ouverte par l'utilisateur** avec le formulaire « Demande » (règle du 17/12/2026) : c'est la demande elle-même. Ne pas en créer une autre ; ne pas réécrire ce qu'il a rempli : ajouter en dessous les sections « Ce que j'ai fait », « Tests », « Captures », « Version », et l'étiquette qui correspond à son « Type ». **« Traite les issues »** : prendre les issues ouvertes qui n'ont encore ni « Ce que j'ai fait » ni l'étiquette `en cours`, de la plus ancienne à la plus récente, et les regrouper dans un même push quand c'est possible.
+- **Une session à la fois** (règle du 17/12/2026) : au début, poser l'étiquette `en cours` sur l'issue traitée ; la retirer à la fin (issue mise à jour). Si une autre issue du repo porte déjà `en cours` depuis moins d'un jour, une autre session y travaille : le signaler à l'utilisateur en une ligne, et toujours `git pull --rebase` juste avant de pousser. Une étiquette `en cours` de plus d'un jour est abandonnée : la retirer.
 - **Corps** :
   ```
   ## Prompt

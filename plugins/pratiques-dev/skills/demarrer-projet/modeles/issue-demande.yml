@@ -1,0 +1,38 @@
+# Formulaire d'issue « Demande » : à copier dans .github/ISSUE_TEMPLATE/demande.yml du projet.
+# Rempli depuis le téléphone (appli GitHub ou navigateur) ; Claude le traite tel quel.
+name: Demande
+description: Une nouveauté, un changement ou un bug à traiter par Claude.
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - Nouveauté
+        - Changement
+        - Bug
+        - Tâche dev
+    validations:
+      required: true
+  - type: textarea
+    id: quoi
+    attributes:
+      label: Quoi
+      description: Ce que tu veux, avec tes mots.
+    validations:
+      required: true
+  - type: input
+    id: ou
+    attributes:
+      label: Où dans l'appli
+      placeholder: ex. écran Accueil, bouton Partager
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Résultat attendu
+      description: Ce que tu veux voir une fois fait (pour un bug, ce qui se passe aujourd'hui et ce qui devrait se passer).
+  - type: textarea
+    id: captures
+    attributes:
+      label: Captures
+      description: Glisse ou colle des captures d'écran si ça aide.

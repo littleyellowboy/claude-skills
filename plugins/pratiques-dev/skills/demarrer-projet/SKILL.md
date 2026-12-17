@@ -17,9 +17,9 @@ Recueillir (demander ce qui manque, en une seule question courte) : description 
 5. **Docs** : `docs/DOCUMENTATION.md` (depuis `modeles/DOCUMENTATION.modele.md`), `docs/NOUVEAUTES.md`, et `docs/NAVIGATION.md` s'il y a une interface.
 6. **Tests** : `tests/unit/`, `tests/e2e/` avec `outils.js`, `tests/fixtures/`, scripts npm (skill `tests`).
 7. **CI** et `scripts/doc-check.js` selon l'architecture du skill `publier`, sécurisée selon le skill `revue-securite` (point 6), avec `tests/unit/ci.test.js`.
-8. **Étiquettes d'issues** :
+8. **Étiquettes et formulaire d'issues** : copier `modeles/issue-demande.yml` dans `.github/ISSUE_TEMPLATE/demande.yml`, puis créer les étiquettes :
    ```sh
-   for l in "nouveau:0e8a16" "changement:1d76db" "bug:d73a4a" "dev:5319e7" "action requise:b60205"; do
+   for l in "nouveau:0e8a16" "changement:1d76db" "bug:d73a4a" "dev:5319e7" "action requise:b60205" "en cours:fbca04"; do
      gh api repos/OWNER/REPO/labels -f name="${l%%:*}" -f color="${l##*:}" || true
    done
    ```
@@ -40,4 +40,4 @@ Ensuite : une issue par demande (skill `traiter-demande`).
    - pas de règle « mettre à jour les skills » en début d'intervention ;
    - interface pas encore alignée sur la charte commune (skill `charte-ui`).
 3. Résumer les écarts à l'utilisateur (liste courte), puis, avec son accord, mettre le `CLAUDE.md` à niveau en gardant ce qui est propre au projet (identifiant, clés de stockage, accords donnés, choix validés).
-4. Vérifier aussi : `docs/DOCUMENTATION.md`, `docs/NOUVEAUTES.md`, `scripts/doc-check.js`, étiquettes, CI.
+4. Vérifier aussi : `docs/DOCUMENTATION.md`, `docs/NOUVEAUTES.md`, `scripts/doc-check.js`, étiquettes (dont « en cours »), formulaire d'issue `.github/ISSUE_TEMPLATE/demande.yml`, CI.

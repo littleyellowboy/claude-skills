@@ -16,7 +16,7 @@ Recueillir (demander ce qui manque, en une seule question courte) : description 
 4. **Interface** (s'il y en a une) : appliquer la charte commune (skill `charte-ui`) dès le départ ; demander à l'utilisateur l'accent de l'appli et l'ajouter à la table de la charte.
 5. **Docs** : `docs/DOCUMENTATION.md` (depuis `modeles/DOCUMENTATION.modele.md`), `docs/NOUVEAUTES.md`, et `docs/NAVIGATION.md` s'il y a une interface.
 6. **Tests** : `tests/unit/`, `tests/e2e/` avec `outils.js`, `tests/fixtures/`, scripts npm (skill `tests`).
-7. **CI** et `scripts/doc-check.js` selon l'architecture du skill `publier`, sécurisée selon le skill `revue-securite` (point 6), avec `tests/unit/ci.test.js`.
+7. **CI** avec les scripts communs (`ci.config.json`, puis la copie des skills apporte `scripts/commun/`) selon l'architecture du skill `publier`, sécurisée selon le skill `revue-securite` (point 6), avec `tests/unit/ci.test.js`.
 8. **Étiquettes et formulaire d'issues** : copier `modeles/issue-demande.yml` dans `.github/ISSUE_TEMPLATE/demande.yml`, puis créer les étiquettes :
    ```sh
    for l in "nouveau:0e8a16" "changement:1d76db" "bug:d73a4a" "dev:5319e7" "action requise:b60205" "en cours:fbca04"; do
@@ -40,4 +40,4 @@ Ensuite : une issue par demande (skill `traiter-demande`).
    - pas de règle « mettre à jour les skills » en début d'intervention ;
    - interface pas encore alignée sur la charte commune (skill `charte-ui`).
 3. Résumer les écarts à l'utilisateur (liste courte), puis, avec son accord, mettre le `CLAUDE.md` à niveau en gardant ce qui est propre au projet (identifiant, clés de stockage, accords donnés, choix validés).
-4. Vérifier aussi : `docs/DOCUMENTATION.md`, `docs/NOUVEAUTES.md`, `scripts/doc-check.js`, étiquettes (dont « en cours »), formulaire d'issue `.github/ISSUE_TEMPLATE/demande.yml`, CI.
+4. Vérifier aussi : `docs/DOCUMENTATION.md`, `docs/NOUVEAUTES.md`, `scripts/commun/doc-check.mjs`, étiquettes (dont « en cours »), formulaire d'issue `.github/ISSUE_TEMPLATE/demande.yml`, CI.

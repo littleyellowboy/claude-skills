@@ -24,6 +24,7 @@ plugins/pratiques-dev/
     ext-ux-designer/                   externe : audit UX/accessibilité, conception d'écrans (copie partielle)
 scripts/copier-dans-projet.sh          copie les skills dans .claude/skills/ d'un projet
 scripts/publier.sh                     commit + push sur main avec le numéro de version suivant (sans collision)
+ci/                                    scripts de CI communs (doc-check, appli-changee, ci-check, audit-pub), copiés dans scripts/commun/ des projets qui ont un ci.config.json ; tests : node --test ci/tests/*.test.mjs
 ```
 
 La **charte commune** (`charte-ui`) donne le même style à toutes les applis, avec un accent par appli (choix du 11/12/2026).

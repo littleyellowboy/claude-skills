@@ -42,6 +42,8 @@ La sécurité est prioritaire. Chaque modification de code (appli, scripts, work
 ## Tests (avant chaque push : rapides en local, tout dans la CI)
 - En local avant le push : `npm run check && npm run test:unit` (~20 s). Les parcours dans le navigateur (`tests/e2e/`) tournent dans la CI à chaque push ; les lancer en local seulement pour un changement d'interface, une capture ou pour reproduire un échec. `npm test` lance tout.
 - Toute évolution ou correction ajoute ou adapte un test qui la couvre (un bug corrigé = un test qui l'aurait vu).
+- Appli Android : **parcours sur téléphone virtuel** dans la CI (job `e2e`, émulateur), seulement quand l'appli change ; ses captures (artefact `captures-e2e`) se joignent à l'issue. <À supprimer si le projet n'a pas d'appli Android.> (Règle du 17/12/2026.)
+- **Scripts de CI communs** dans `scripts/commun/` (copie de `claude-skills/ci`, mise à jour avec les skills ; ne pas les modifier ici), réglés par `ci.config.json`. (Règle du 17/12/2026.)
 - `tests/fixtures/` = copie figée des données externes, pour les tests seulement (jamais embarquée).
 - Pour un changement d'interface : regarder une capture à 400 px de large (et l'envoyer à l'utilisateur quand c'est utile).
 
@@ -50,7 +52,7 @@ La sécurité est prioritaire. Chaque modification de code (appli, scripts, work
 2. **Notes de version** : ajouter en haut de `docs/NOUVEAUTES.md` une section `## Titre` qui liste, pour l'utilisateur, les nouveautés visibles, chacune avec le lien de son issue `[#N](https://github.com/<owner>/<repo>/issues/N)` (15/12/2026). La CI la copie dans la Release.
 3. `docs/NAVIGATION.md` si la navigation change ; `CLAUDE.md` si une règle validée change (avec sa date).
 
-Le build échoue si du code change sans `docs/DOCUMENTATION.md`, sans `docs/NOUVEAUTES.md` ou sans nouvelle ligne « Revue de sécurité » (`scripts/doc-check.js`). Exception rare : `[sans-doc]` dans le message de commit, seulement pour un changement sans effet visible ni nouveau code, justifié dans le message.
+Le build échoue si du code change sans `docs/DOCUMENTATION.md`, sans `docs/NOUVEAUTES.md` ou sans nouvelle ligne « Revue de sécurité » (`scripts/commun/doc-check.mjs`). Exception rare : `[sans-doc]` dans le message de commit, seulement pour un changement sans effet visible ni nouveau code, justifié dans le message.
 
 ## Publier
 - **Une seule branche : `main`** (projet solo ; seules exceptions, les branches techniques `ci-log` et `captures`, jamais fusionnées) : tests rapides en local, puis commit et push directement sur `main`. Pas de branche ni de pull request. **Regrouper** plusieurs demandes dans un même push quand c'est possible. La doc seule peut partir avec `[skip ci]`.

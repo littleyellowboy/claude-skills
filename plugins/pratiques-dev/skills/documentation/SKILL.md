@@ -28,7 +28,7 @@ Revue de sécurité : … (voir skill revue-securite)
 Chaque ligne **renvoie à son issue** par un lien complet `[#N](https://github.com/OWNER/REPO/issues/N)` (la Release s'affiche aussi hors de GitHub, où `#N` seul n'est pas un lien). (Règle du 15/12/2026.)
 
 ## Contrôle automatique
-`scripts/doc-check.js`, job « doc » de la CI : si du code change sans `docs/DOCUMENTATION.md`, sans `docs/NOUVEAUTES.md` ou sans nouvelle ligne `Revue de sécurité :`, le build échoue.
+`scripts/commun/doc-check.mjs`, job « doc » de la CI : si du code change sans `docs/DOCUMENTATION.md`, sans `docs/NOUVEAUTES.md` ou sans nouvelle ligne `Revue de sécurité :`, le build échoue.
 - Exception rare : `[sans-doc]` dans le message de commit, pour un changement sans effet visible ni nouveau code, **justifié** dans le message.
 - Doc seule : commit avec `[skip ci]`.
 

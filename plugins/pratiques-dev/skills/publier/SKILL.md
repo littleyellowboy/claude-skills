@@ -46,11 +46,12 @@ Total : 5 min (à 15h32)
 
 ## Architecture de la CI (`.github/workflows/`)
 À chaque push sur `main` :
-- **En parallèle** : **doc** (`scripts/doc-check.js`), **unit** (syntaxe, unitaires, `npm audit`), **e2e** (parcours), **build** (ex. APK signé + vérification du certificat de signature contre l'empreinte attendue).
+- **En parallèle** : **doc** (`scripts/commun/doc-check.mjs`), **unit** (syntaxe, unitaires, `npm audit`), **e2e** (parcours ; appli Android : sur émulateur, skill `tests`), **build** (ex. APK signé + vérification du certificat de signature contre l'empreinte attendue).
 - **release** : attend tous les jobs, puis publie la Release `v1.0.<n° de run>` avec la section du haut de `docs/NOUVEAUTES.md` (le build a déposé l'artefact, gardé 1 jour).
 - **Pas de Release** quand seuls les tests ou la doc changent (script qui compare au dernier tag les fichiers qui changent vraiment l'appli) ; un lancement à la main publie toujours.
 - **Journal d'échec** : chaque job en échec pousse son journal sur la branche `ci-log` avec `info.txt`.
-- Sécurité de la CI (skill `revue-securite`, point 6) vérifiée par un test unitaire `tests/unit/ci.test.js`, avec mutations.
+- Sécurité de la CI (skill `revue-securite`, point 6) vérifiée par un test unitaire `tests/unit/ci.test.js` (avec `scripts/commun/ci-check.mjs`), avec mutations.
+- **Scripts de CI communs** (règle du 17/12/2026) : `doc-check`, `appli-changee`, `ci-check`, `audit-pub` (Dart) vivent dans `ci/` de `claude-skills`, avec leurs tests. Ils sont copiés dans `scripts/commun/` du projet **avec les skills**, au début de chaque intervention, dès que le projet a un `ci.config.json` (réglages propres : `code` et `appli` = listes de dossiers `x/` ou fichiers exacts ; `nouveautes` = `appli` ou `code` ; `ecriture` = jobs qui ont le droit d'écrire). Ne jamais les modifier dans le projet : corriger `claude-skills/ci`, puis la copie suit. Projet qui a encore ses propres scripts : le passer aux scripts communs à sa prochaine intervention sur la CI.
 
 ## Signature des APK Android (noms communs à toutes les applis)
 Une clé fixe par appli, pour que chaque version s'installe **par-dessus** la précédente (une autre clé = « appli non installée », il faut désinstaller). Mêmes noms partout (règle de l'utilisateur du 14/12/2026, reprise de Quests) :

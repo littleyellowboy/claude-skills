@@ -32,3 +32,17 @@ Skills copiés :
 $(for d in "$src"/plugins/pratiques-dev/skills/*/; do echo "- \`$(basename "$d")\`"; done)
 FIN
 echo "$dest : $(ls -d "$dest"/*/ | wc -l) skills (v$version)"
+# Scripts de CI communs (dossier ci/) : seulement pour les projets qui ont un ci.config.json.
+projet="${1:?}"
+if [ -f "$projet/ci.config.json" ]; then
+  commun="$projet/scripts/commun"
+  rm -rf "$commun" && mkdir -p "$commun"
+  cp "$src"/ci/*.mjs "$commun/"
+  cat > "$commun/LISEZMOI.md" <<FIN
+# Scripts de CI communs — ne pas modifier ici
+
+Copie de \`ci/\` de https://github.com/littleyellowboy/claude-skills (v$version, commit $commit),
+recopiée avec les skills au début de chaque intervention. Réglages propres au projet : \`ci.config.json\`.
+FIN
+  echo "$commun : $(ls "$commun"/*.mjs | wc -l) scripts communs"
+fi

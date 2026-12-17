@@ -10,10 +10,13 @@ test('valeurs par défaut', () => {
   const c = lireConfig(ecrire({ code: ['scripts/'], appli: ['app/'] }));
   assert.equal(c.nouveautes, 'appli');
   assert.deepEqual(c.ecriture, ['release', 'journal']);
+  assert.equal(c.dureeMax, 30);
 });
 test('config invalide : refusée', () => {
   assert.throws(() => lireConfig(ecrire({ code: 'scripts/', appli: [] })));
   assert.throws(() => lireConfig(ecrire({ code: [], appli: [''] })));
   assert.throws(() => lireConfig(ecrire({ code: [], appli: [], nouveautes: 'tout' })));
   assert.throws(() => lireConfig(ecrire({ code: [], appli: [], ecriture: ['a b'] })));
+  assert.throws(() => lireConfig(ecrire({ code: [], appli: [], dureeMax: 0 })));
+  assert.throws(() => lireConfig(ecrire({ code: [], appli: [], dureeMax: '30' })));
 });

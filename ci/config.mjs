@@ -11,7 +11,8 @@ export function lireConfig(chemin = 'ci.config.json') {
   }
   if (c.nouveautes !== undefined && !['appli', 'code'].includes(c.nouveautes)) throw new Error('ci.config.json : « nouveautes » vaut appli ou code');
   if (c.ecriture !== undefined && !(Array.isArray(c.ecriture) && c.ecriture.every((e) => /^[a-z0-9_-]+$/.test(e)))) throw new Error('ci.config.json : « ecriture » = noms de jobs');
-  return { nouveautes: 'appli', ecriture: ['release', 'journal'], ...c };
+  if (c.dureeMax !== undefined && !(Number.isInteger(c.dureeMax) && c.dureeMax >= 1 && c.dureeMax <= 120)) throw new Error('ci.config.json : « dureeMax » = minutes, de 1 à 120');
+  return { nouveautes: 'appli', ecriture: ['release', 'journal'], dureeMax: 30, ...c };
 }
 
 /** Fonction qui dit si un fichier correspond à une des entrées. */

@@ -1,6 +1,6 @@
 // Règles de sécurité d'un workflow GitHub Actions (skill revue-securite, point 6).
 // Copie de claude-skills/ci : ne pas modifier dans le projet. Utilisé par le test ci du projet.
-export function problemesCI(texte, { ecriture = ['release', 'journal'] } = {}) {
+export function problemesCI(texte, { ecriture = ['release', 'journal'], dureeMax = 30 } = {}) {
   const p = [];
   const lignes = texte.split('\n');
   if (!/^permissions:\s*\{\}\s*$/m.test(texte)) p.push('permissions: {} manquant au niveau du workflow');
@@ -27,6 +27,9 @@ export function problemesCI(texte, { ecriture = ['release', 'journal'] } = {}) {
   for (const nom of noms) {
     const bloc = jobs.split(new RegExp(`^ {2}${nom}:\\s*$`, 'm'))[1].split(/^ {2}[a-z0-9_-]+:\s*$/m)[0];
     if (!/^ {4}permissions:/m.test(bloc)) p.push(`job ${nom} : permissions non déclarées`);
+    // Durée bornée : un processus pendu (navigateur, émulateur…) ne consomme pas 6 h de minutes GitHub.
+    const duree = bloc.match(/^ {4}timeout-minutes: (\d+)\s*$/m);
+    if (!duree || Number(duree[1]) < 1 || Number(duree[1]) > dureeMax) p.push(`job ${nom} : timeout-minutes (1 à ${dureeMax}) manquant`);
     if (/:\s*write/.test(bloc) && !ecriture.includes(nom)) p.push(`job ${nom} : droit d'écriture non nécessaire`);
   }
   if (noms.length === 0) p.push('aucun job trouvé');

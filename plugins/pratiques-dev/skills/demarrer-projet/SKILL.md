@@ -19,7 +19,7 @@ Recueillir (demander ce qui manque, en une seule question courte) : description 
 7. **CI** avec les scripts communs (`ci.config.json`, puis la copie des skills apporte `scripts/commun/`) selon l'architecture du skill `publier`, sécurisée selon le skill `revue-securite` (point 6), avec `tests/unit/ci.test.js`.
 8. **Étiquettes et formulaire d'issues** : copier `modeles/issue-demande.yml` dans `.github/ISSUE_TEMPLATE/demande.yml`, puis créer les étiquettes :
    ```sh
-   for l in "feat:0e8a16:Nouvelle feature" "changement:1d76db:" "fix:d73a4a:Bug fixes" "dev:5319e7:" "à valider:fbca04:À tester par moi" "besoin de précisions:b60205:Une réponse ou une décision de l'utilisateur est nécessaire" "en cours:27abdd:"; do
+   for l in "feat:0e8a16:Nouvelle feature" "fix:d73a4a:Bug fixes" "dev:5319e7:" "à valider:fbca04:À tester par moi" "besoin de précisions:b60205:Une réponse ou une décision de l'utilisateur est nécessaire" "en cours:27abdd:"; do
      IFS=: read -r nom couleur desc <<< "$l"
      gh api repos/OWNER/REPO/labels -f name="$nom" -f color="$couleur" -f description="$desc" || true
    done

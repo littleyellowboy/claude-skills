@@ -1,6 +1,6 @@
 ---
 name: publier
-description: Commit, push sur main, attente de la CI GitHub Actions jusqu'à la Release, lecture des journaux d'échec (branche ci-log), et bloc de durées mesurées en fin de réponse. Décrit aussi l'architecture de CI attendue (jobs parallèles doc/unit/e2e/build, Release v1.0.N, pas de Release inutile). À utiliser à chaque livraison, pour vérifier une livraison précédente, ou pour créer ou modifier la CI.
+description: Commit, push sur main, attente de la CI GitHub Actions jusqu'à la Release, lecture des journaux d'échec (branche ci-log), et bloc de durées mesurées en fin de réponse. Décrit aussi l'architecture de CI attendue (jobs parallèles doc/unit/e2e/build, Release vX.Y.Z tirée des Conventional Commits, pas de Release inutile). À utiliser à chaque livraison, pour vérifier une livraison précédente, ou pour créer ou modifier la CI.
 ---
 
 # Publier
@@ -8,7 +8,8 @@ description: Commit, push sur main, attente de la CI GitHub Actions jusqu'à la 
 ## Commit et push
 - **Une seule branche : `main`** (projet solo ; seules exceptions, les branches techniques `ci-log` et `captures`, jamais fusionnées). Pas de pull request : elles doublaient l'attente sans apporter de sécurité, puisque main ne publie que si tous les tests passent. (Si le `CLAUDE.md` du repo ou l'environnement imposent une autre branche, ils priment.)
 - Avant : `npm run check && npm run test:unit`.
-- Message **en français**, clair sur ce qui change **pour l'utilisateur**, avec `Refs #N`. Jamais de mot-clé qui ferme l'issue (`Fixes`, `Closes`).
+- Message **Conventional Commits** en français (règle du 22/12/2026) : `type(portée facultative): ce qui change pour l'utilisateur`, puis `Refs #N`. Types : `feat` (nouveauté), `fix` (correction), `docs`, `test`, `ci`, `refactor`, `perf`, `style`, `chore` ; `!` après le type (`feat!:`) ou une ligne `BREAKING CHANGE: …` pour un changement cassant (sauvegarde que l'ancienne version ne relit plus, fonction retirée). Plusieurs demandes dans un push : un commit par type, ou le type le plus fort en titre. Jamais de mot-clé qui ferme l'issue (`Fixes`, `Closes`).
+- **Version sémantique** de la Release, tirée des commits depuis la dernière Release : cassant → majeure (2.0.0), `feat` → mineure (1.1.0), le reste → correctif (1.0.74). Les anciennes `v1.0.N` restent ; la suivante part de la plus haute.
 - **Regrouper** plusieurs demandes dans un même push. Doc seule : `[skip ci]`.
 - Noter l'heure du push : `date +%s > /tmp/t_push`.
 
@@ -29,8 +30,8 @@ gh api repos/OWNER/REPO/releases/latest --jq '.assets[] | select(.name | endswit
   ```
   À défaut, chaque job en échec pousse son journal sur la branche `ci-log` (`info.txt` dit quel job) : `git fetch origin ci-log && git show FETCH_HEAD:info.txt`. (Règle du 17/12/2026 : le journal complet a montré la vraie cause d'un échec, absente de `ci-log`.)
   Corriger et repousser **dans la même intervention**.
-- **Nouvel APK publié** : donner dans la réponse le **lien de téléchargement direct** de l'APK (`browser_download_url`, de la forme `https://github.com/OWNER/REPO/releases/download/v1.0.N/<appli>-v1.0.N.apk`), pour que l'utilisateur le télécharge depuis son téléphone. Le lien vient de la Release elle-même, jamais reconstruit à la main. Pas de nouvel APK (pas de Release) : le dire. (Règle du 12/12/2026.)
-- Puis mettre à jour l'issue (« Ce que j'ai fait », « Tests », « Captures », « Version » : skill `traiter-demande`) et **mettre la version dans son titre** : `[v1.0.N] Titre` (une version plus récente remplace l'ancienne : `[v1.0.M] Titre`). Les notes de la Release renvoient à chaque issue (skill `documentation`). (Règle du 15/12/2026.)
+- **Nouvel APK publié** : donner dans la réponse le **lien de téléchargement direct** de l'APK (`browser_download_url`, de la forme `https://github.com/OWNER/REPO/releases/download/vX.Y.Z/<appli>-vX.Y.Z.apk`), pour que l'utilisateur le télécharge depuis son téléphone. Le lien vient de la Release elle-même, jamais reconstruit à la main. Pas de nouvel APK (pas de Release) : le dire. (Règle du 12/12/2026.)
+- Puis mettre à jour l'issue (« Ce que j'ai fait », « Tests », « Captures », « Version » : skill `traiter-demande`) et **mettre la version dans son titre** : `[vX.Y.Z] Titre` (une version plus récente remplace l'ancienne : `[v1.0.M] Titre`). Les notes de la Release renvoient à chaque issue (skill `documentation`). (Règle du 15/12/2026.)
 
 ## Pas vérifié (fin de chaque réponse qui livre)
 Juste avant le bloc de durées, une ligne **« Pas vérifié : … »** : ce qui n'a pas été vérifié (ex. pas testé sur téléphone, rendu sur iOS non vu) et les risques restants, en une ou deux lignes ; « Pas vérifié : rien » si tout l'a été. (Règle du 16/12/2026, idée reprise de ponytail.)
@@ -51,7 +52,7 @@ Total : 5 min (à 15h32)
 ## Architecture de la CI (`.github/workflows/`)
 À chaque push sur `main` :
 - **En parallèle** : **doc** (`scripts/commun/doc-check.mjs`), **unit** (syntaxe, unitaires, `npm audit`), **e2e** (parcours ; appli Android : sur émulateur, skill `tests`), **build** (ex. APK signé + vérification du certificat de signature contre l'empreinte attendue).
-- **release** : attend tous les jobs, puis publie la Release `v1.0.<n° de run>` avec la section du haut de `docs/NOUVEAUTES.md` (le build a déposé l'artefact, gardé 1 jour).
+- **release** : attend tous les jobs, puis publie la Release `vX.Y.Z` (version sémantique calculée par un script du projet à partir des messages de commit depuis le dernier tag) avec la section du haut de `docs/NOUVEAUTES.md` (le build a déposé l'artefact, gardé 1 jour).
 - **Pas de Release** quand seuls les tests ou la doc changent (script qui compare au dernier tag les fichiers qui changent vraiment l'appli) ; un lancement à la main publie toujours.
 - **Journal d'échec** : chaque job en échec pousse son journal sur la branche `ci-log` avec `info.txt`.
 - Sécurité de la CI (skill `revue-securite`, point 6) vérifiée par un test unitaire `tests/unit/ci.test.js` (avec `scripts/commun/ci-check.mjs`), avec mutations.

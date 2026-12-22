@@ -44,14 +44,14 @@ Le `CLAUDE.md` du repo prime sur ce skill : le lire d'abord, en entier.
 6. **Doc dans le même commit** (skill `documentation`).
 7. **Tests rapides en local** (syntaxe + unitaires, ~20 s). Parcours navigateur en local seulement pour un changement d'interface, une capture ou un échec à reproduire.
 8. **Capture d'écran** à 400 px de large pour tout changement d'interface ; avant / après côte à côte pour une retouche visuelle. L'envoyer à l'utilisateur et la joindre à l'issue (voir plus bas). Changement d'interface : il suit la **charte commune** (skill `charte-ui`) ; **audit avec le skill `ext-ux-designer`** sur la capture et le code, défauts corrigés avant le push.
-9. **Commit + push sur `main`**, message en français, « Refs #N » (skill `publier`).
+9. **Commit + push sur `main`**, message Conventional Commits en français, « Refs #N » (skill `publier`).
 10. **Attendre la CI jusqu'à la Release**, puis répondre avec la version publiée et le bloc de durées., précédé de la ligne « Pas vérifié » (skill `publier`). Job en échec : lire le journal (branche `ci-log`), corriger, repousser dans la même intervention.
-11. **Mettre à jour l'issue** : « Ce que j'ai fait », « Tests », « Captures », « Version », et la version dans le titre : `[v1.0.N] Titre` (règle du 15/12/2026).
+11. **Mettre à jour l'issue** : « Ce que j'ai fait », « Tests », « Captures », « Version », et la version dans le titre : `[vX.Y.Z] Titre` (règle du 15/12/2026 ; versions sémantiques depuis le 22/12/2026, les anciennes `v1.0.N` restent).
 
 **Regrouper** plusieurs demandes dans un même push quand c'est possible : une seule attente de CI.
 
 ## Issues GitHub
-- **Une issue par demande.** Étiquettes : `nouveau`, `changement`, `bug`, `dev`, `action requise` (rouge), `en cours` (jaune).
+- **Une issue par demande.** Étiquettes (renommées le 22/12/2026) : `feat` (nouvelle feature), `changement`, `fix` (bug fixes), `dev`, `en cours` ; et quand l'utilisateur doit agir : `à valider` (à tester par lui) ou `besoin de précisions` (répondre, décider). Un projet qui a encore les anciennes (`nouveau`, `bug`, `action requise`) : les renommer (`gh api -X PATCH repos/OWNER/REPO/labels/<nom> -f new_name=…`, les issues les gardent), puis `action requise` → `à valider` sur les issues qui attendent un test.
 - **Issue ouverte par l'utilisateur** avec le formulaire « Demande » (règle du 17/12/2026) : c'est la demande elle-même. Ne pas en créer une autre ; ne pas réécrire ce qu'il a rempli : ajouter en dessous les sections « Ce que j'ai fait », « Tests », « Captures », « Version », et l'étiquette qui correspond à son « Type ». **« Traite les issues »** : prendre les issues ouvertes qui n'ont encore ni « Ce que j'ai fait » ni l'étiquette `en cours`, de la plus ancienne à la plus récente, et les regrouper dans un même push quand c'est possible.
 - **Une session à la fois** (règle du 17/12/2026) : au début, poser l'étiquette `en cours` sur l'issue traitée ; la retirer à la fin (issue mise à jour). Si une autre issue du repo porte déjà `en cours` depuis moins d'un jour, une autre session y travaille : le signaler à l'utilisateur en une ligne, et toujours `git pull --rebase` juste avant de pousser. Une étiquette `en cours` de plus d'un jour est abandonnée : la retirer.
 - **Corps** :
@@ -70,13 +70,13 @@ Le `CLAUDE.md` du repo prime sur ce skill : le lire d'abord, en entier.
   (avant / après quand l'interface change, voir « Captures dans une issue »)
 
   ## Version
-  v1.0.N
+  vX.Y.Z
   ```
 - **Tests** et **Captures** (règle du 14/12/2026) : la section « Tests » est remplie dès qu'un test touche la nouveauté ou le bug ; sinon, dire pourquoi il n'y en a pas. La section « Captures » est remplie quand c'est pertinent (changement visible, bug d'affichage) ; sinon, l'enlever.
 - Créer : `gh api repos/OWNER/REPO/issues -f title=… -f body=… -f "labels[]=bug"`.
 - Les commits citent l'issue (`Refs #N`) mais **ne la ferment jamais** : l'utilisateur clôture. **Issue clôturée = validée.**
 - L'utilisateur **commente** une issue (ça ne correspond pas) : corriger, puis mettre l'issue à jour (commentaire + version).
-- **Action requise** : quand l'utilisateur doit répondre, décider ou tester quelque chose de précis, poser l'étiquette `action requise` avec un commentaire qui dit exactement quoi faire ; la retirer dès qu'il a répondu.
+- **L'utilisateur doit agir** : poser `à valider` (livraison publiée, à tester par lui) ou `besoin de précisions` (répondre, décider), avec un commentaire qui dit exactement quoi faire ; la retirer dès qu'il a répondu. (22/12/2026, remplace `action requise`.)
 - Pas de tableau « à valider » en fin de réponse : les issues ouvertes suffisent (l'utilisateur les suit dans un tableau GitHub Project, ajout automatique des issues du repo).
 
 ## Captures dans une issue

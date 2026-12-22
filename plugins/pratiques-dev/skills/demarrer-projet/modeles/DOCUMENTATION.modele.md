@@ -3,7 +3,7 @@
 Seule doc de référence, réécrite à chaque changement pour rester juste.
 
 ## 1. État et version
-Version publiée : v1.0.N (date). Tests : N unitaires, N parcours.
+Version publiée : vX.Y.Z (date). Tests : N unitaires, N parcours.
 
 ## 2. Fonctionnement
 <Ce que fait l'appli, écran par écran ou fonction par fonction.>

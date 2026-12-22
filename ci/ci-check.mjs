@@ -28,8 +28,16 @@ export function problemesCI(texte, { ecriture = ['release', 'journal'], dureeMax
     const bloc = jobs.split(new RegExp(`^ {2}${nom}:\\s*$`, 'm'))[1].split(/^ {2}[a-z0-9_-]+:\s*$/m)[0];
     if (!/^ {4}permissions:/m.test(bloc)) p.push(`job ${nom} : permissions non déclarées`);
     // Durée bornée : un processus pendu (navigateur, émulateur…) ne consomme pas 6 h de minutes GitHub.
-    const duree = bloc.match(/^ {4}timeout-minutes: (\d+)\s*$/m);
-    if (!duree || Number(duree[1]) < 1 || Number(duree[1]) > dureeMax) p.push(`job ${nom} : timeout-minutes (1 à ${dureeMax}) manquant`);
+    // Job qui appelle un workflow réutilisable (`uses:` au niveau du job, 22/12/2026) : GitHub n'y accepte pas
+    // timeout-minutes, la durée est bornée par le workflow appelé ; il doit venir d'un dépôt de l'utilisateur, épinglé par SHA.
+    const appel = bloc.match(/^ {4}uses:\s*(\S+)/m);
+    if (appel) {
+      if (!/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+\/\.github\/workflows\/[A-Za-z0-9._-]+\.ya?ml@[0-9a-f]{40}$/.test(appel[1])) p.push(`job ${nom} : workflow réutilisable non épinglé par SHA (${appel[1]})`);
+      if (/^ {4}(runs-on|steps):/m.test(bloc)) p.push(`job ${nom} : uses et steps mélangés`);
+    } else {
+      const duree = bloc.match(/^ {4}timeout-minutes: (\d+)\s*$/m);
+      if (!duree || Number(duree[1]) < 1 || Number(duree[1]) > dureeMax) p.push(`job ${nom} : timeout-minutes (1 à ${dureeMax}) manquant`);
+    }
     if (/:\s*write/.test(bloc) && !ecriture.includes(nom)) p.push(`job ${nom} : droit d'écriture non nécessaire`);
   }
   if (noms.length === 0) p.push('aucun job trouvé');

@@ -47,6 +47,7 @@ Le `CLAUDE.md` du repo prime sur ce skill : le lire d'abord, en entier.
 9. **Commit + push sur `main`**, message Conventional Commits en français, « Refs #N » (skill `publier`).
 10. **Attendre la CI jusqu'à la Release**, puis répondre avec la version publiée et le bloc de durées., précédé de la ligne « Pas vérifié » (skill `publier`). Job en échec : lire le journal (branche `ci-log`), corriger, repousser dans la même intervention.
 11. **Mettre à jour l'issue** : « Ce que j'ai fait », « Tests », « Captures », « Version », et la version dans le titre : `[vX.Y.Z] Titre` (règle du 15/12/2026 ; versions sémantiques depuis le 22/12/2026, les anciennes `v1.0.N` restent).
+12. **Architecture globale** (repo privé `littleyellowboy/architecture`) : **nouvelle appli** ou **évolution majeure** (nouvelle plateforme, service externe, serveur, stockage, workflow ou agent commun) → mettre à jour son schéma, son tableau et la fiche de l'appli (`applis/`), et la date « État au » ; push direct sur `main`. **Idée** que l'utilisateur donne sans vouloir la développer tout de suite → une ligne dans `IDEES.md` (date, ses mots tels quels, questions à trancher), sans la coder. Si la session n'a pas accès à ce repo, le dire dans la réponse. Les petites évolutions n'y vont pas. (Règle du 25/12/2026.)
 
 **Regrouper** plusieurs demandes dans un même push quand c'est possible : une seule attente de CI.
 

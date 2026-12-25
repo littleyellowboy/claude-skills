@@ -25,6 +25,7 @@ Recueillir (demander ce qui manque, en une seule question courte) : description 
    done
    ```
 9. **Revue de sécurité** de l'ensemble, notée dans le journal.
+   Nouvelle appli : l'ajouter à l'architecture globale (skill `traiter-demande`, étape « Architecture globale »).
 10. Publier (skill `publier`) et répondre court, en français, avec le bloc de durées.
 
 Ensuite : une issue par demande (skill `traiter-demande`).

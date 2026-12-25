@@ -20,3 +20,10 @@ test('config invalide : refusée', () => {
   assert.throws(() => lireConfig(ecrire({ code: [], appli: [], dureeMax: 0 })));
   assert.throws(() => lireConfig(ecrire({ code: [], appli: [], dureeMax: '30' })));
 });
+
+test('parcours : défaut (tests/e2e/, integration_test/, test_driver/), liste de chemins validée', () => {
+  assert.deepEqual(lireConfig(ecrire({ code: ['scripts/'], appli: ['app/'] })).parcours, ['tests/e2e/', 'integration_test/', 'test_driver/']);
+  assert.deepEqual(lireConfig(ecrire({ code: ['scripts/'], appli: ['app/'], parcours: ['e2e/'] })).parcours, ['e2e/']);
+  assert.throws(() => lireConfig(ecrire({ code: ['scripts/'], appli: ['app/'], parcours: 'e2e/' })), /parcours/);
+  assert.throws(() => lireConfig(ecrire({ code: ['scripts/'], appli: ['app/'], parcours: [''] })), /parcours/);
+});

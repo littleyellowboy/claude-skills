@@ -51,10 +51,15 @@ Total : 5 min (à 15h32)
 
 ## Architecture de la CI (`.github/workflows/`)
 À chaque push sur `main` :
-- **En parallèle** : **doc** (`scripts/commun/doc-check.mjs`), **unit** (syntaxe, unitaires, `npm audit`), **e2e** (parcours ; appli Android : sur émulateur, skill `tests`), **build** (ex. APK signé + vérification du certificat de signature contre l'empreinte attendue).
+- **controles** (un seul job, ~1 min) : décision (`scripts/commun/appli-changee.mjs` → `publier`, `parcours`), doc (`scripts/commun/doc-check.mjs`), syntaxe, unitaires, `npm audit`.
+- Puis, **en parallèle et seulement si besoin** : **e2e** si `parcours == 'true'` (parcours ; appli Android : sur émulateur, skill `tests`), **build** si `publier == 'true'` (ex. APK signé + vérification du certificat de signature contre l'empreinte attendue).
+- **Économie des minutes GitHub Actions** (règle du 25/12/2026 ; repos privés, quota de minutes commun à tous les projets ; chaque job est décompté à la minute supérieure) :
+  - **pas de petit job séparé** : les contrôles rapides (doc, syntaxe, unitaires, audit, décision) vont dans le seul job `controles` ;
+  - **jobs lourds** (parcours, émulateur, build, signature) **sautés au niveau du job** (`if: needs.controles.outputs.…`) quand l'appli n'a pas changé (`parcours` vaut aussi `true` si les tests de parcours changent : clé `parcours` de `ci.config.json`) ;
+  - **un push remplace le run en cours** : `concurrency: { group: ci-${{ github.ref }}, cancel-in-progress: true }` (le dernier push contient tout) ; la release exige que tous les jobs dont elle dépend aient réussi ou soient sautés, jamais annulés.
 - **release** : attend tous les jobs, puis publie la Release `vX.Y.Z` (version sémantique calculée par un script du projet à partir des messages de commit depuis le dernier tag) avec la section du haut de `docs/NOUVEAUTES.md` (le build a déposé l'artefact, gardé 1 jour).
 - **Pas de Release** quand seuls les tests ou la doc changent (script qui compare au dernier tag les fichiers qui changent vraiment l'appli) ; un lancement à la main publie toujours.
-- **Journal d'échec** : chaque job en échec pousse son journal sur la branche `ci-log` avec `info.txt`.
+- **Journal d'échec** (job `journal`, `if: failure()`) : chaque job en échec pousse son journal sur la branche `ci-log` avec `info.txt`.
 - Sécurité de la CI (skill `revue-securite`, point 6) vérifiée par un test unitaire `tests/unit/ci.test.js` (avec `scripts/commun/ci-check.mjs`), avec mutations.
 - **Scripts de CI communs** (règle du 17/12/2026) : `doc-check`, `appli-changee`, `ci-check`, `audit-pub` (Dart) vivent dans `ci/` de `claude-skills`, avec leurs tests. Ils sont copiés dans `scripts/commun/` du projet **avec les skills**, au début de chaque intervention, dès que le projet a un `ci.config.json` (réglages propres : `code` et `appli` = listes de dossiers `x/` ou fichiers exacts ; `nouveautes` = `appli` ou `code` ; `ecriture` = jobs qui ont le droit d'écrire). Ne jamais les modifier dans le projet : corriger `claude-skills/ci`, puis la copie suit. Projet qui a encore ses propres scripts : le passer aux scripts communs à sa prochaine intervention sur la CI.
 

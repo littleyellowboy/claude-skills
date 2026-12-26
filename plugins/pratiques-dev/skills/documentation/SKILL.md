@@ -10,6 +10,7 @@ description: Mettre à jour la documentation d'un projet dans le même commit qu
 - **`docs/DOCUMENTATION.md`** : la doc complète et à jour : état et version, fonctionnement, données, **choix validés**, sécurité, tests (nombre), **journal daté** avec la ligne « Revue de sécurité ». **Réécrite pour rester juste**, pas seulement complétée.
 - **`docs/NOUVEAUTES.md`** : une section `## Titre` **en haut** par version, ce qui change **pour l'utilisateur** (pas de détail technique). La CI la copie dans la Release.
 - **`docs/NAVIGATION.md`** (si interface) : maquette de navigation qui **fait foi** : schéma Mermaid + tableaux écran → bouton → destination + règles du bouton retour. Modifiable par l'utilisateur depuis son téléphone. Si elle diffère de l'appli : résumer les différences à l'utilisateur, puis aligner l'appli dessus. Toute évolution de navigation met ce fichier à jour.
+- **Repo `littleyellowboy/architecture`** (privé, commun à tous les projets) : vérifié à la fin de chaque livraison, corrigé si la fiche de l'appli ou le schéma n'est plus juste (skill `traiter-demande`, étape 12 ; 26/12/2026).
 - **`README.md`** pour développeurs : structure, commandes, CI.
 
 ## Entrée du journal (docs/DOCUMENTATION.md)

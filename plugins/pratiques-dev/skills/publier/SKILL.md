@@ -1,6 +1,6 @@
 ---
 name: publier
-description: Commit, push sur main, attente de la CI GitHub Actions jusqu'à la Release, lecture des journaux d'échec (branche ci-log), et bloc de durées mesurées en fin de réponse. Décrit aussi l'architecture de CI attendue (jobs parallèles doc/unit/e2e/build, Release vX.Y.Z tirée des Conventional Commits, pas de Release inutile). À utiliser à chaque livraison, pour vérifier une livraison précédente, ou pour créer ou modifier la CI.
+description: Commit, push sur main, attente de la CI GitHub Actions jusqu'à la Release, lecture des journaux d'échec (branche ci-log), et forme exacte de la réponse à l'utilisateur (questions, fait, à toi, temps mesurés, liens des CI, de l'APK et des issues). Décrit aussi l'architecture de CI attendue (jobs parallèles doc/unit/e2e/build, Release vX.Y.Z tirée des Conventional Commits, pas de Release inutile). À utiliser à chaque livraison, pour vérifier une livraison précédente, ou pour créer ou modifier la CI.
 ---
 
 # Publier
@@ -19,8 +19,6 @@ SHA=$(git rev-parse HEAD)
 gh api repos/OWNER/REPO/commits/$SHA/check-runs \
   --jq '.check_runs[] | [.name, .status, .conclusion, .started_at, .completed_at] | @tsv'
 gh api repos/OWNER/REPO/releases/latest --jq '[.tag_name, .published_at] | @tsv'
-# Lien de téléchargement direct de l'APK (s'il y en a un) :
-gh api repos/OWNER/REPO/releases/latest --jq '.assets[] | select(.name | endswith(".apk")) | .browser_download_url'
 ```
 - Relancer la lecture des check-runs jusqu'à ce que tous soient `completed` (~2–3 min). **La Release prouve que tout a réussi.**
 - **Job en échec** : lire d'abord le **journal complet du job**, qui contient aussi les étapes des actions (ex. démarrage d'un émulateur) :
@@ -30,24 +28,51 @@ gh api repos/OWNER/REPO/releases/latest --jq '.assets[] | select(.name | endswit
   ```
   À défaut, chaque job en échec pousse son journal sur la branche `ci-log` (`info.txt` dit quel job) : `git fetch origin ci-log && git show FETCH_HEAD:info.txt`. (Règle du 17/12/2026 : le journal complet a montré la vraie cause d'un échec, absente de `ci-log`.)
   Corriger et repousser **dans la même intervention**.
-- **Nouvel APK publié** : donner dans la réponse le **lien de téléchargement direct** de l'APK (`browser_download_url`, de la forme `https://github.com/OWNER/REPO/releases/download/vX.Y.Z/<appli>-vX.Y.Z.apk`), pour que l'utilisateur le télécharge depuis son téléphone. Le lien vient de la Release elle-même, jamais reconstruit à la main. Pas de nouvel APK (pas de Release) : le dire. (Règle du 12/12/2026.)
 - Puis mettre à jour l'issue (« Ce que j'ai fait », « Tests », « Captures », « Version » : skill `traiter-demande`) et **mettre la version dans son titre** : `[vX.Y.Z] Titre` (une version plus récente remplace l'ancienne : `[v1.0.M] Titre`). Les notes de la Release renvoient à chaque issue (skill `documentation`). (Règle du 15/12/2026.)
 
-## Pas vérifié (fin de chaque réponse qui livre)
-Juste avant le bloc de durées, une ligne **« Pas vérifié : … »** : ce qui n'a pas été vérifié (ex. pas testé sur téléphone, rendu sur iOS non vu) et les risques restants, en une ou deux lignes ; « Pas vérifié : rien » si tout l'a été. (Règle du 16/12/2026, idée reprise de ponytail.)
-
-## Bloc de durées (fin de chaque réponse qui livre)
-Temps **mesurés**, jamais estimés : `/tmp/t0` (début), `/tmp/t_push`, `started_at` / `completed_at` des check-runs, `published_at` de la Release.
+## Forme de la réponse (toujours la même, à chaque livraison)
+Règle du 26/12/2026 (« j'aimerais que tu me répondes exactement toujours de la même façon », « assez compacte »). Ces parties, dans cet ordre, avec ces titres, et rien d'autre :
 
 ```
-Prompt à 15h27 :
-3 nouveautés, 2 corrections … 3 min
-Tests, déploiement … 2 min
-Total : 5 min (à 15h32)
+**<Appli> vX.Y.Z publiée** (ou : **<Appli> : rien de publié**, ou : **<Appli> : échec**, et pourquoi en une phrase)
+
+**Tes questions**
+- la réponse, une ou deux phrases par question
+
+**Fait**
+- ce qui change pour l'utilisateur, une ligne par demande ([#N](lien))
+
+**À toi**
+- ce qu'il doit tester, faire ou décider, une ligne par action ([#N](lien))
+
+**Pas vérifié** : une ligne
+
+**Temps** (prompt à 15h27)
+- 2 nouveautés, 1 correction … 3 min
+- Tests, déploiement … 2 min
+- Total : 5 min (à 15h32)
+
+**CI** : [CI #104](lien) ✅ · [CI #105](lien) ❌
+
+**APK** : [appli-vX.Y.Z.apk](lien)
+
+**Issues**
+- [#12](lien) Titre court · créée
+- [#14](lien) Titre court · modifiée
 ```
-- Première ligne = début → push ; deuxième = push → `published_at` ; total = début → `published_at`. Heures en heure locale de l'utilisateur.
-- La réponse part **après** la publication : version et total toujours dans la même réponse.
-- Sans Release (tests ou doc seuls) : « Tests, déploiement » = jusqu'à la fin des jobs de `main`.
+
+- **De « Temps » à la fin : ne pas l'écrire à la main.** Le script de ce skill le produit, avec les temps mesurés et les vrais liens ; le recopier tel quel :
+  ```sh
+  node .claude/skills/publier/bilan.mjs --debut $(cat /tmp/t0) --push $(cat /tmp/t_push) --fait "2 nouveautés, 1 correction" OWNER/REPO [OWNER/AUTRE-REPO…]
+  ```
+  Donner tous les repos touchés. Le lancer après la publication **et** après la mise à jour des issues. `/tmp/t0` = heure du prompt, `/tmp/t_push` = dernier push.
+- « Tes questions » : seulement s'il en a posé. « À toi » vide : « **À toi** : rien ». Les autres parties sont toujours là, même vides (« aucune », « rien », « pas de nouvel APK »).
+- « Pas vérifié » : ce qui n'a pas été vérifié (ex. pas testé sur téléphone) et les risques restants, ou « rien ». (Règle du 16/12/2026.)
+- **CI** : toutes celles lancées pendant la demande, échecs compris (un ❌ corrigé ensuite se dit dans « Pas vérifié » ou « Fait »). La question posée au PC (« PC prêt ? ») n'en est pas une.
+- **APK** : lien de téléchargement direct pris dans la Release (`browser_download_url`), jamais reconstruit.
+- Plusieurs applis livrées : une ligne de titre par appli, puis les mêmes parties, communes.
+- Compact : 15 lignes au plus avant « Temps », pas de détail technique, pas de récit. Les détails vont dans les issues.
+- La réponse part **après** la publication. Réponse sans livraison (question, avis) : pas ce format, juste la réponse, courte.
 
 ## Architecture de la CI (`.github/workflows/`)
 À chaque push sur `main` :
@@ -57,6 +82,7 @@ Total : 5 min (à 15h32)
   - **pas de petit job séparé** : les contrôles rapides (doc, syntaxe, unitaires, audit, décision) vont dans le seul job `controles` ;
   - **jobs lourds** (parcours, émulateur, build, signature) **sautés au niveau du job** (`if: needs.controles.outputs.…`) quand l'appli n'a pas changé (`parcours` vaut aussi `true` si les tests de parcours changent : clé `parcours` de `ci.config.json`) ;
   - **un push remplace le run en cours** : `concurrency: { group: ci-${{ github.ref }}, cancel-in-progress: true }` (le dernier push contient tout) ; la release exige que tous les jobs dont elle dépend aient réussi ou soient sautés, jamais annulés.
+- **PC ou GitHub** (règle du 26/12/2026 ; repos privés seulement) : avant chaque push qui lance la CI, `node scripts/pc.mjs` ; `pc` → ajouter `[pc]` au titre du dernier commit, `mobile` → rien, `occupé` → attendre. Un verrou (`.githooks/pre-push`, `scripts/pc-verrou.mjs`) refuse l'envoi parti au mauvais endroit : ne jamais le contourner. Runner commun, mode d'emploi et ajout d'un projet : `runner-pc/` du repo privé `agents-claude`.
 - **release** : attend tous les jobs, puis publie la Release `vX.Y.Z` (version sémantique calculée par un script du projet à partir des messages de commit depuis le dernier tag) avec la section du haut de `docs/NOUVEAUTES.md` (le build a déposé l'artefact, gardé 1 jour).
 - **Pas de Release** quand seuls les tests ou la doc changent (script qui compare au dernier tag les fichiers qui changent vraiment l'appli) ; un lancement à la main publie toujours.
 - **Journal d'échec** (job `journal`, `if: failure()`) : chaque job en échec pousse son journal sur la branche `ci-log` avec `info.txt`.

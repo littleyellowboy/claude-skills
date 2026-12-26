@@ -16,7 +16,7 @@ plugins/pratiques-dev/
     revue-securite/SKILL.md            les 8 points + ligne « Revue de sécurité » du journal
     tests/SKILL.md                     unitaires, parcours 400 px, mutation, captures
     documentation/SKILL.md             DOCUMENTATION, NOUVEAUTES, NAVIGATION, doc-check
-    publier/SKILL.md                   push, attente de la Release, ci-log, bloc de durées, archi CI
+    publier/SKILL.md                   push, attente de la Release, ci-log, forme de la réponse (bilan.mjs), archi CI
     donnees-utilisateur/SKILL.md       migrations, modèle unique, hors ligne, données de référence
     charte-ui/                         charte graphique commune « encre et papier » (CSS, fenêtre de confirmation, polices, Flutter, aperçu)
     ext-caveman/                       externe : réponses ultra-courtes, sur demande (voir NOTICE.md)
@@ -37,7 +37,7 @@ Les skills **externes** (copiés d'un autre auteur) ont le préfixe `ext-` ; les
 | 4. Revue de sécurité | `revue-securite` |
 | 5. Tests | `tests` |
 | 6. Documentation | `documentation` |
-| 7. Git, CI et publication, 8. Durées | `publier` |
+| 7. Git, CI et publication, 8. Forme de la réponse | `publier` |
 | 9. Données de l'utilisateur (+ données de référence) | `donnees-utilisateur` |
 | 10. Modèle de `CLAUDE.md`, vérifier un projet existant | `demarrer-projet` |
 | Charte graphique commune « encre et papier » | `charte-ui` |

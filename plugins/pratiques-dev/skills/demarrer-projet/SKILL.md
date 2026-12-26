@@ -26,7 +26,7 @@ Recueillir (demander ce qui manque, en une seule question courte) : description 
    ```
 9. **Revue de sécurité** de l'ensemble, notée dans le journal.
    Nouvelle appli : l'ajouter à l'architecture globale (skill `traiter-demande`, étape « Architecture globale »).
-10. Publier (skill `publier`) et répondre court, en français, avec le bloc de durées.
+10. Publier (skill `publier`) et répondre court, en français, dans la forme exacte du skill `publier`.
 
 Ensuite : une issue par demande (skill `traiter-demande`).
 
@@ -35,7 +35,7 @@ Ensuite : une issue par demande (skill `traiter-demande`).
 2. Écarts habituels à chercher :
    - fichier absent ;
    - ancienne version condensée ;
-   - bloc de durées sans le format exact ;
+   - réponse sans la forme exacte du skill `publier` (bloc fait à la main au lieu de `bilan.mjs`) ;
    - revue de sécurité sans ses 7 points ;
    - pas de règle « attendre la Release » avant de répondre ;
    - pas de `.claude/skills/` avec ces skills (ou copie ancienne : voir `.claude/skills/SOURCE.md`) ;

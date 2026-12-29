@@ -47,6 +47,22 @@ Choisie par l'utilisateur le 11/12/2026 : **même base partout, un accent par ap
 | live-translate | `#0E6B73` | `#5CC2CB` |
 Nouvelle appli : choisir un accent qui tient 4.5:1 sur le papier et sous du texte blanc, le demander à l'utilisateur, l'ajouter ici.
 
+## Écrans à images (affiches, photos, couvertures)
+Accord de l'utilisateur du 29/12/2026, sur maquettes (« oui go, code l'accueil Séries et la fiche, mais fais tout non ? »). Pour une appli dont le contenu **est** une image ; une appli de listes ou de chiffres garde les règles ci-dessus. Première appli : catolog.
+
+L'image devient l'audace de l'écran ; tout le reste se tait.
+1. **Titre d'onglet** : Barlow Condensed 700, 2.7 rem (2.3 rem si 5 icônes ou plus sur un petit écran), aligné à gauche, sans trait dessous ni bulle de nombre à côté.
+2. **Barre d'onglets** : papier à 92 % avec flou, 76 px, sans trait ; onglet actif = pastille neutre (encre à 13 %) autour de l'icône, texte encre. Pas d'accent : il est gardé pour les actions.
+3. **Carte « Reprendre »** (une par onglet, en haut) : image pleine carte, 372 px de haut, rayon 26, débord de 8 px ; dégradé de la couleur `nuit` de l'image sous le texte ; titre blanc 3.1 rem au plus, une ligne d'information, avancement en segments, une seule action (pilule blanche, 50 px). L'action se défait (« Annuler ») au lieu de demander une confirmation. Sans image : 220 px de haut.
+4. **Rangées** : affiches de 124 px, rayon 14, ombre courte (`0 10px 22px -10px`), aucun badge ni bandeau **sur** l'affiche ; dessous : avancement, titre 600, une ligne graphite. « Tout voir » en graphite, sans nombre ni flèche (le nombre est dit dans l'`aria-label`).
+5. **Classement** : grand chiffre encre (7.4 rem) en partie derrière l'affiche, seulement quand l'ordre veut dire quelque chose.
+6. **Fiche** : image sur toute la largeur, sans texte dessus si la source en donne une ; titre blanc posé en bas de l'image (4.5 rem au plus, plus petit s'il est long, 3 lignes au plus) ; infos à la suite séparées par « · ».
+7. **Fond teinté** : la teinte (et elle seule) vient de l'image ; saturation et luminosité fixées par le code (papier clair 96 %, sombre 10 %), donc texte ≥ 4.5:1 pour toutes les teintes, vérifié par un test. Image grise : papier ordinaire. En quittant la fiche, le papier ordinaire revient.
+8. **Chiffres** : notes et avancement en gros chiffres (Barlow Condensed), légende dessous ; accent seulement pour la note de l'utilisateur.
+9. **Actions secondaires** à plat, icône et mot côte à côte, 52 px ; bouton principal 58 px, rayon 18.
+10. **Listes numérotées** (épisodes, chapitres) : numéro en Barlow Condensed à gauche, ligne grisée quand c'est vu.
+11. **Toucher** : à l'appui, l'élément se réduit à 97 % (160 ms), rien d'autre ne bouge ; mouvement réduit respecté.
+
 ## Icône d'appli
 Même famille pour toutes les applis (comme Scores et catolog ; choix de l'utilisateur du 14/12/2026) :
 - **Fond encre `#161A23`**, en clair comme en sombre. Carré à coins arrondis (`rx` 112 sur 512) pour les aperçus ; PNG d'écran d'accueil **pleins** (sans coins transparents) : Android et iPhone découpent leur forme, des coins transparents laissent un liseré.

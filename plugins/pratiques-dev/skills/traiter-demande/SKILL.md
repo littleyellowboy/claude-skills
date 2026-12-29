@@ -40,8 +40,10 @@ Le `CLAUDE.md` du repo prime sur ce skill : le lire d'abord, en entier.
    - **Noter où j'en suis** (règle du 29/12/2026 : « j'peux pas voir en live ? », choix de l'utilisateur : Claude l'écrit lui-même) : dès que l'issue existe, puis **à chaque changement d'étape**, pour que le tableau de bord de l'utilisateur bouge :
      ```sh
      node .claude/skills/traiter-demande/etape.mjs OWNER/REPO N "Lecture"   # puis Code, Tests, Captures, Doc, Envoi, CI
-     node .claude/skills/traiter-demande/etape.mjs OWNER/REPO N fin         # une fois l'issue mise à jour, ou si le travail s'arrête
+     node .claude/skills/traiter-demande/etape.mjs OWNER/REPO N fin OWNER/REPO M "Lecture"   # demande finie, une autre suit
+     node .claude/skills/traiter-demande/etape.mjs OWNER/REPO N fin         # tout est fini, ou le travail s'arrête
      ```
+     **Jamais de travail sans étape notée** (29/12/2026, « sur mon interface web, j'ai plus rien qui tourne » : étape retirée entre deux demandes, et recherche commencée sans issue). Une recherche, une idée ou une relecture a aussi son issue, ouverte **avant** de commencer. Plusieurs demandes à la suite : passer de l'une à l'autre avec la première forme de `fin`. Après un long silence ou une reprise de session : noter l'étape avant toute autre chose.
      Le script pose et retire l'étiquette `en cours`. Étape de plus de 20 minutes : la noter de nouveau (sinon le tableau de bord croit le travail arrêté). 40 caractères au plus, en français, jamais de donnée personnelle ni de détail privé. Réécrire le corps de l'issue efface la ligne : noter l'étape après.
 3. **Avant de coder** (règle du 16/12/2026, idées reprises de ponytail) :
    - **Poser les questions, puis attendre la réponse** (règle du 29/12/2026 : « au lieu de tunnel, et de développer tête baissée, je préfère que tu me poses des questions claires et précises avant de commencer tout développement, surtout quand il y a des aspects de sécurité »). Rien n'est écrit, créé ni mis en ligne avant.

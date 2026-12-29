@@ -16,7 +16,7 @@ plugins/pratiques-dev/
     revue-securite/SKILL.md            les 8 points + ligne « Revue de sécurité » du journal
     tests/SKILL.md                     unitaires, parcours 400 px, mutation, captures
     documentation/SKILL.md             DOCUMENTATION, NOUVEAUTES, NAVIGATION, doc-check
-    publier/SKILL.md                   push, attente de la Release, ci-log, forme de la réponse (bilan.mjs), archi CI
+    publier/SKILL.md                   push et PR par issue (pr-issue.mjs), attente de la Release, ci-log, forme de la réponse (bilan.mjs), archi CI
     donnees-utilisateur/SKILL.md       migrations, modèle unique, hors ligne, données de référence
     charte-ui/                         charte graphique commune « encre et papier » (CSS, fenêtre de confirmation, polices, Flutter, aperçu)
     ext-caveman/                       externe : réponses ultra-courtes, sur demande (voir NOTICE.md)

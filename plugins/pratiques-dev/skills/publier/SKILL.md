@@ -1,16 +1,23 @@
 ---
 name: publier
-description: Commit, push sur main, attente de la CI GitHub Actions jusqu'à la Release, lecture des journaux d'échec (branche ci-log), et forme exacte de la réponse à l'utilisateur (questions, fait, à toi, temps mesurés, liens des CI, de l'APK et des issues). Décrit aussi l'architecture de CI attendue (jobs parallèles doc/unit/e2e/build, Release vX.Y.Z tirée des Conventional Commits, pas de Release inutile). À utiliser à chaque livraison, pour vérifier une livraison précédente, ou pour créer ou modifier la CI.
+description: Commit, push sur main avec une PR fusionnée par issue, attente de la CI GitHub Actions jusqu'à la Release, lecture des journaux d'échec (branche ci-log), et forme exacte de la réponse à l'utilisateur (questions, fait, à toi, temps mesurés, liens des CI, de l'APK et des issues). Décrit aussi l'architecture de CI attendue (jobs parallèles doc/unit/e2e/build, Release vX.Y.Z tirée des Conventional Commits, pas de Release inutile). À utiliser à chaque livraison, pour vérifier une livraison précédente, ou pour créer ou modifier la CI.
 ---
 
 # Publier
 
 ## Commit et push
-- **Une seule branche : `main`** (projet solo ; seules exceptions, les branches techniques `ci-log` et `captures`, jamais fusionnées). Pas de pull request : elles doublaient l'attente sans apporter de sécurité, puisque main ne publie que si tous les tests passent. (Si le `CLAUDE.md` du repo ou l'environnement imposent une autre branche, ils priment.)
+- **Une seule branche : `main`** (projet solo ; seules exceptions, les branches techniques `ci-log` et `captures`, jamais fusionnées). On pousse sur `main`, sans attendre de relecture. (Si le `CLAUDE.md` du repo ou l'environnement imposent une autre branche, ils priment.)
 - Avant : `npm run check && npm run test:unit`.
 - Message **Conventional Commits** en français (règle du 22/12/2026) : `type(portée facultative): ce qui change pour l'utilisateur`, puis `Refs #N`. Types : `feat` (nouveauté), `fix` (correction), `docs`, `test`, `ci`, `refactor`, `perf`, `style`, `chore` ; `!` après le type (`feat!:`) ou une ligne `BREAKING CHANGE: …` pour un changement cassant (sauvegarde que l'ancienne version ne relit plus, fonction retirée). Plusieurs demandes dans un push : un commit par type, ou le type le plus fort en titre. Jamais de mot-clé qui ferme l'issue (`Fixes`, `Closes`).
 - **Version sémantique** de la Release, tirée des commits depuis la dernière Release : cassant → majeure (2.0.0), `feat` → mineure (1.1.0), le reste → correctif (1.0.74). Les anciennes `v1.0.N` restent ; la suivante part de la plus haute.
-- **Regrouper** plusieurs demandes dans un même push. Doc seule : `[skip ci]`.
+- **Une PR par issue, pour voir le code qui a bougé** (règle du 29/12/2026 : « tu créé des PRs, que tu les merges, et qu'elle soit mentionné dans les issues ; tu push sur main comme d'hab »). Un commit par issue, puis, **à la place de `git push`** :
+  ```sh
+  node .claude/skills/publier/pr-issue.mjs OWNER/REPO --issue N
+  ```
+  Le script ouvre la PR, pousse le même commit sur `main` (GitHub marque alors la PR fusionnée), supprime la branche de passage et écrit le lien dans la section « Code » de l'issue. Il n'attend rien de plus : la CI part de `main`, comme avant. Envoi refusé (verrou du PC, `main` qui a bougé) : corriger, relancer la même commande.
+  - **Plusieurs issues** : un commit chacune, le script une fois par commit, dans l'ordre (`--commit <sha>`). `[skip ci]` dans tous sauf le dernier, qui doit toucher le code de l'appli : une seule CI. Code impossible à séparer : une seule PR, avec plusieurs `--issue`.
+  - Commit déjà sur `main`, ou retouche sans issue : pas de PR, lien du commit dans l'issue s'il y en a une.
+- **Regrouper** plusieurs demandes dans une même livraison. Doc seule : `[skip ci]`.
 - Noter l'heure du push : `date +%s > /tmp/t_push`.
 
 ## Attendre la Release (avant de répondre)
@@ -104,4 +111,4 @@ Une clé fixe par appli, pour que chaque version s'installe **par-dessus** la pr
 - Nouvelle clé : la générer hors du dépôt (`keytool -genkeypair -storetype PKCS12 -keyalg RSA -keysize 4096`, alias = nom de l'appli), la remettre à l'utilisateur (copie de secours + les 2 secrets à ajouter : Claude ne peut pas écrire les secrets), puis l'effacer. Ne **jamais** la changer ensuite (skill `donnees-utilisateur`).
 - Applis : Quests et Live Translate suivent ces noms ; catolog utilise encore `CATOLOG_KEYSTORE_B64`, `CATOLOG_KEYSTORE_PASSWORD`, `CATOLOG_KEY_PASSWORD` (à aligner avec l'utilisateur : il doit recréer les secrets sous les nouveaux noms).
 
-Ce qui a fait gagner du temps : e2e en parallèle (4 min 30 → 1 min 30), build en parallèle des tests, pas de pull request, pas de Release inutile, tests rapides seulement en local, une seule doc, demandes regroupées.
+Ce qui a fait gagner du temps : e2e en parallèle (4 min 30 → 1 min 30), build en parallèle des tests, pas d'attente sur les pull requests, pas de Release inutile, tests rapides seulement en local, une seule doc, demandes regroupées.

@@ -44,12 +44,12 @@ Le `CLAUDE.md` du repo prime sur ce skill : le lire d'abord, en entier.
 6. **Doc dans le même commit** (skill `documentation`).
 7. **Tests rapides en local** (syntaxe + unitaires, ~20 s). Parcours navigateur en local seulement pour un changement d'interface, une capture ou un échec à reproduire.
 8. **Capture d'écran** à 400 px de large pour tout changement d'interface ; avant / après côte à côte pour une retouche visuelle. L'envoyer à l'utilisateur et la joindre à l'issue (voir plus bas). Changement d'interface : il suit la **charte commune** (skill `charte-ui`) ; **audit avec le skill `ext-ux-designer`** sur la capture et le code, défauts corrigés avant le push.
-9. **Commit + push sur `main`**, message Conventional Commits en français, « Refs #N » (skill `publier`).
+9. **Commit + push sur `main`**, message Conventional Commits en français, « Refs #N », **par une PR fusionnée tout de suite, une par issue** (`pr-issue.mjs` du skill `publier`, règle du 29/12/2026).
 10. **Attendre la CI jusqu'à la Release**, puis répondre dans la **forme exacte** du skill `publier` (« Forme de la réponse », règle du 26/12/2026), après les étapes 11 et 12. Job en échec : lire le journal (branche `ci-log`), corriger, repousser dans la même intervention.
 11. **Mettre à jour l'issue** : « Ce que j'ai fait », « Tests », « Captures », « Version », et la version dans le titre : `[vX.Y.Z] Titre` (règle du 15/12/2026 ; versions sémantiques depuis le 22/12/2026, les anciennes `v1.0.N` restent).
 12. **Architecture globale** (repo privé `littleyellowboy/architecture`) : **à la fin de chaque livraison**, relire la fiche de l'appli (`applis/`) et le schéma : si quelque chose y est devenu faux ou manque (nouvelle plateforme, service externe, serveur, stockage, workflow, agent, écran ou domaine principal), le corriger, avec la date « État au » ; push direct sur `main`. Nouvelle appli : schéma, tableau et fiche. **Idée** que l'utilisateur donne sans vouloir la développer tout de suite → une ligne dans `IDEES.md` (date, ses mots tels quels, questions à trancher), sans la coder. Si la session n'a pas accès à ce repo, le dire dans la réponse. Les petites évolutions n'y vont pas. (Règle du 25/12/2026, vérification à chaque livraison le 26/12/2026 : « il faut que tu le mettes à jour régulièrement ».)
 
-**Regrouper** plusieurs demandes dans un même push quand c'est possible : une seule attente de CI.
+**Regrouper** plusieurs demandes dans une même livraison quand c'est possible, avec un commit et une PR par issue : une seule attente de CI.
 
 ## Issues GitHub
 - **Une issue par demande.** Étiquettes (renommées le 22/12/2026) : `feat` (nouvelle feature ou changement d'une fonction existante), `fix` (bug fixes), `dev` (tâche technique sans effet visible : CI, scripts, outils, veille), `en cours` ; et quand l'utilisateur doit agir : `à valider` (à tester par lui) ou `besoin de précisions` (répondre, décider). Un projet qui a encore `changement` (fondu dans `feat` le 22/12/2026) : ajouter `feat` à ses issues puis supprimer l'étiquette. Un projet qui a encore les anciennes (`nouveau`, `bug`, `action requise`) : les renommer (`gh api -X PATCH repos/OWNER/REPO/labels/<nom> -f new_name=…`, les issues les gardent), puis `action requise` → `à valider` sur les issues qui attendent un test.
@@ -70,6 +70,9 @@ Le `CLAUDE.md` du repo prime sur ce skill : le lire d'abord, en entier.
 
   ## Captures
   (avant / après quand l'interface change, voir « Captures dans une issue »)
+
+  ## Code
+  (lien de la PR fusionnée, écrit par `pr-issue.mjs` : le code qui a bougé pour cette issue)
 
   ## Version
   vX.Y.Z

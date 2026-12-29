@@ -14,7 +14,7 @@ description: Commit, push sur main avec une PR fusionnée par issue, attente de 
   ```sh
   node .claude/skills/publier/pr-issue.mjs OWNER/REPO --issue N
   ```
-  Le script ouvre la PR, pousse le même commit sur `main` (GitHub marque alors la PR fusionnée), supprime la branche de passage et écrit le lien dans la section « Code » de l'issue. Il n'attend rien de plus : la CI part de `main`, comme avant. Envoi refusé (verrou du PC, `main` qui a bougé) : corriger, relancer la même commande.
+  Le script ouvre la PR, pousse le même commit sur `main` (GitHub marque alors la PR fusionnée) et écrit le lien dans la section « Code » de l'issue. Branche de passage : `claude/pr`, toujours la même. Il n'attend rien de plus : la CI part de `main`, comme avant. Envoi refusé (verrou du PC, `main` qui a bougé) : corriger, relancer la même commande.
   - **Plusieurs issues** : un commit chacune, le script une fois par commit, dans l'ordre (`--commit <sha>`). `[skip ci]` dans tous sauf le dernier, qui doit toucher le code de l'appli : une seule CI. Code impossible à séparer : une seule PR, avec plusieurs `--issue`.
   - Commit déjà sur `main`, ou retouche sans issue : pas de PR, lien du commit dans l'issue s'il y en a une.
 - **Regrouper** plusieurs demandes dans une même livraison. Doc seule : `[skip ci]`.

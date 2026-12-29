@@ -12,6 +12,7 @@ Le `CLAUDE.md` du repo prime sur ce skill : le lire d'abord, en entier.
 - **Réponses courtes, en français** : l'utilisateur lit sur téléphone.
 - **Partir de l'état réel** : `git pull` ; lire un fichier avant de le modifier, jamais le réécrire de mémoire ou à partir d'un extrait.
 - **Doute, quel qu'il soit** (demande ambiguë, choix à faire, risque, information manquante, règles qui se contredisent) : **demander à l'utilisateur avant de continuer**, par une question courte avec une proposition. Ne jamais deviner.
+- **Questions d'abord, code ensuite** (règle du 29/12/2026) : voir l'étape 3. Ne pas avoir de doute ne dispense pas de demander.
 - **Proposer des améliorations** brièvement, sans les coder sans accord.
 - **Décisions validées** : notées dans la doc (« choix d'interface validés ») et jamais défaites sans demander.
 - **Aucune tâche planifiée** sans accord explicite noté dans `CLAUDE.md`.
@@ -37,6 +38,12 @@ Le `CLAUDE.md` du repo prime sur ce skill : le lire d'abord, en entier.
    - Démarrer le chrono : `date +%s > /tmp/t0`.
 2. **Issue** : une par demande (voir plus bas).
 3. **Avant de coder** (règle du 16/12/2026, idées reprises de ponytail) :
+   - **Poser les questions, puis attendre la réponse** (règle du 29/12/2026 : « au lieu de tunnel, et de développer tête baissée, je préfère que tu me poses des questions claires et précises avant de commencer tout développement, surtout quand il y a des aspects de sécurité »). Rien n'est écrit, créé ni mis en ligne avant.
+     - **Toujours** quand la demande touche à la **sécurité** : clé, jeton, mot de passe, compte à relier, donnée personnelle, page ou serveur en ligne, nouveau site ou service joint, permission, script qui tourne tout seul.
+     - **Toujours** pour une nouveauté dont la forme n'est pas dite : où ça s'ouvre (téléphone, PC), où ça tourne (en local, en ligne), où vont les données, ce que l'utilisateur aura à installer ou à régler.
+     - **Forme** : 1 à 4 questions en une fois (outil de questions à choix), en mots simples ; pour chaque choix, ce qu'il apporte et ce qu'il coûte ou risque ; le conseillé en premier. Toujours proposer la solution la plus simple, même si une autre semble meilleure.
+     - **Sans question** : bug dont le résultat attendu est clair, demande déjà précise, réponse trouvable dans le repo, choix déjà validé. Dire alors en une ligne ce qui est fait.
+     - Un nouveau choix de ce genre apparaît en route : s'arrêter et demander, ne pas continuer sur sa lancée.
    - **Lister tous les endroits que le changement doit atteindre** : appelants, tests, fixtures, config, exports, doc. Un bug se corrige une fois, à la source, après avoir cherché tous les appelants (`grep`).
    - **Réutiliser avant d'écrire**, dans cet ordre : est-ce vraiment utile ? existe-t-il déjà dans le projet ? dans le langage ou la plateforme ? dans une dépendance déjà installée ? Sinon, le minimum qui marche. Ne jamais économiser sur les tests, la validation, la sécurité, l'accessibilité ou la doc.
 4. **Code + test** qui couvre le changement (skill `tests`). Données de l'utilisateur ou modèle de données touchés : skill `donnees-utilisateur`.

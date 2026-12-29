@@ -1,0 +1,28 @@
+#!/usr/bin/env node
+// Où en est Claude, noté sur l'issue de la demande, pour le tableau de bord de l'utilisateur
+// (règle du 29/12/2026). Claude le lance lui-même : rien ne tourne tout seul.
+//   node .claude/skills/traiter-demande/etape.mjs OWNER/REPO N "Tests"   → étiquette « en cours » + étape et heure
+//   node .claude/skills/traiter-demande/etape.mjs OWNER/REPO N fin       → retire les deux
+// L'étape est une ligne cachée en haut du corps de l'issue. Repo public : jamais de détail privé dans l'étape.
+import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
+
+const LIGNE = /^<!-- etape: [^\n]*-->\n?/gm;
+export const valide = (depot, numero, etape) => /^\w[\w.-]*\/[\w.-]*\w[\w.-]*$/.test(depot || '') && /^[1-9]\d{0,6}$/.test(numero || '') && /^[^\n|<>]{1,40}$/.test(etape || '');
+/** Corps de l'issue avec la nouvelle étape, ou sans étape si elle est nulle. Le reste ne bouge pas. */
+export function corpsAvec(corps, etape, maintenant) {
+  const reste = String(corps || '').replace(/\r/g, '').replace(LIGNE, '');
+  return etape ? `<!-- etape: ${etape} | ${new Date(maintenant).toISOString().replace(/\.\d+Z$/, 'Z')} -->\n${reste}` : reste;
+}
+const gh = (chemin, methode, corps) => JSON.parse(execFileSync('gh', ['api', chemin, ...(methode ? ['-X', methode, '--input', '-'] : [])], { encoding: 'utf8', input: corps ? JSON.stringify(corps) : undefined, maxBuffer: 2e7 }) || 'null');
+
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
+  const [depot, numero, etape] = process.argv.slice(2);
+  if (!valide(depot, numero, etape)) { console.error('Usage : etape.mjs OWNER/REPO N "Étape" | fin (40 caractères au plus)'); process.exit(1); }
+  const base = `repos/${depot}/issues/${numero}`;
+  const i = gh(base);
+  const fin = etape === 'fin';
+  const noms = i.labels.map((l) => l.name).filter((n) => n !== 'en cours');
+  gh(base, 'PATCH', { body: corpsAvec(i.body, fin ? null : etape, Date.now()), labels: fin ? noms : [...noms, 'en cours'] });
+  console.log(`${depot}#${numero} : ${fin ? 'terminé' : etape}`);
+}

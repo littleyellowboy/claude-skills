@@ -20,6 +20,8 @@ plugins/pratiques-dev/
     donnees-utilisateur/SKILL.md       migrations, modèle unique, hors ligne, données de référence
     charte-ui/                         charte graphique commune « encre et papier » (CSS, fenêtre de confirmation, polices, Flutter, aperçu)
     ext-caveman/                       externe : réponses ultra-courtes, sur demande (voir NOTICE.md)
+    ext-emil-design/                   externe (Emil Kowalski) : mouvement, gestes, rendu natif sur téléphone (4 skills regroupés)
+    ext-impeccable/                    externe (Paul Bakaus) : exigence visuelle, une fiche par intention (copie partielle, sans programme)
     ext-frontend-design/               externe (Anthropic) : direction visuelle, refonte d'interface
     ext-ux-designer/                   externe : audit UX/accessibilité, conception d'écrans (copie partielle)
 scripts/copier-dans-projet.sh          copie les skills dans .claude/skills/ d'un projet
@@ -42,6 +44,8 @@ Les skills **externes** (copiés d'un autre auteur) ont le préfixe `ext-` ; les
 | 10. Modèle de `CLAUDE.md`, vérifier un projet existant | `demarrer-projet` |
 | Charte graphique commune « encre et papier » | `charte-ui` |
 | (externe, Anthropic) direction visuelle d'une interface | `ext-frontend-design` |
+| (externe, Paul Bakaus) hiérarchie, composition, typographie, couleur, finition | `ext-impeccable` |
+| (externe, Emil Kowalski) animations, gestes, rendu natif sur téléphone | `ext-emil-design` |
 | (externe, Szilárd Hajba) audit UX et accessibilité | `ext-ux-designer` |
 | (externe, Julius Brussee) réponses ultra-courtes | `ext-caveman` : « /ext-caveman » ou « mode caveman », « mode normal » pour arrêter |
 

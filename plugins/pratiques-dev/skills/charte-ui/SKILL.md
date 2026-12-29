@@ -5,7 +5,7 @@ description: Charte graphique commune à toutes les applis de l'utilisateur, sty
 
 # Charte commune « encre et papier »
 
-Choisie par l'utilisateur le 11/12/2026 : **même base partout, un accent par appli**. Elle prime sur les goûts du moment et sur le skill `ext-frontend-design`, qui sert seulement à la décliner ou à la faire évoluer (avec accord). Audit de chaque écran avec `ext-ux-designer`.
+Choisie par l'utilisateur le 11/12/2026 : **même base partout, un accent par appli**. Elle prime sur les goûts du moment et sur le skill `ext-frontend-design`, qui sert seulement à la décliner ou à la faire évoluer (avec accord). Pour dessiner un écran dans cette charte : `ext-impeccable` (hiérarchie, composition, finition) et `ext-emil-design` (mouvement, toucher). Audit de chaque écran avec `ext-ux-designer`.
 
 ## Principes
 1. **Encre sur papier** : fond papier neutre, texte encre, aligné à gauche. Pas de barre d'en-tête colorée : le titre (Barlow Condensed) est posé sur le papier.

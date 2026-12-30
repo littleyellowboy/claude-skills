@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { corpsAvec, lireDemande, valide } from '../../plugins/pratiques-dev/skills/traiter-demande/etape.mjs';
+import { corpsAvec, etiquettes, lireDemande, valide } from '../../plugins/pratiques-dev/skills/traiter-demande/etape.mjs';
 
 const T = Date.parse('2026-12-29T20:31:07.123Z');
 test('étape : une seule ligne en haut, le reste du corps intact, retirée à la fin', () => {
@@ -22,4 +22,9 @@ test('étape : la demande suivante est notée avant de retirer celle qui finit',
   assert.deepEqual(lireDemande(['moi/a', '1', 'fin', 'moi/b', '2', 'Lecture']), [['moi/b', '2', 'Lecture'], ['moi/a', '1', 'fin']]);
   for (const x of [['moi/a', '1', 'Code', 'moi/b', '2', 'Lecture'], ['moi/a', '1', 'fin', 'moi/a', '1', 'Code'], ['moi/a', '1', 'fin', 'moi/b', '2', 'fin'], ['moi/a', '1', 'fin', 'moi/b', '2'],
     ['moi/a', '1', 'fin', 'moi/b', '2', 'a | b'], ['moi/a', '1', 'fin', 'moi/b/../c', '2', 'Code'], []]) assert.equal(lireDemande(x), null, JSON.stringify(x));
+});
+test('étape : une issue reprise n’attend plus l’utilisateur ; à la fin, « à valider » posé à la livraison reste', () => {
+  assert.deepEqual(etiquettes(['feat', 'à valider', 'besoin de précisions'], false), ['feat', 'en cours']);
+  assert.deepEqual(etiquettes(['fix', 'en cours'], false), ['fix', 'en cours']);
+  assert.deepEqual(etiquettes(['feat', 'en cours', 'à valider'], true), ['feat', 'à valider']);
 });

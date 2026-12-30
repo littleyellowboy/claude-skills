@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Où en est Claude, noté sur l'issue de la demande, pour le tableau de bord de l'utilisateur
 // (règle du 29/12/2026). Claude le lance lui-même : rien ne tourne tout seul.
-//   node .claude/skills/traiter-demande/etape.mjs OWNER/REPO N "Tests"   → étiquette « en cours » + étape et heure
+//   node .claude/skills/traiter-demande/etape.mjs OWNER/REPO N "Tests"   → étiquette « en cours » + étape et heure ; retire « à valider »
+//                                                  et « besoin de précisions » : une demande reprise n'attend plus l'utilisateur (30/12/2026)
 //   node .claude/skills/traiter-demande/etape.mjs OWNER/REPO N fin       → retire les deux (tout est fini)
 //   node .claude/skills/traiter-demande/etape.mjs OWNER/REPO N fin OWNER/REPO2 M "Lecture"
 //                                                → note d'abord la demande suivante, puis retire les deux ici
@@ -26,12 +27,17 @@ export function lireDemande(mots) {
   const memeIssue = suite[0] === depot && suite[1] === numero;
   return etape === 'fin' && suite.length === 3 && valide(...suite) && suite[2] !== 'fin' && !memeIssue ? [suite, [depot, numero, etape]] : null;
 }
+/** Étiquettes après l'étape : reprise → « en cours » seule marque de suivi ; finie → sans « en cours », le reste tel quel. */
+export function etiquettes(noms, fin) {
+  const retirees = fin ? ['en cours'] : ['en cours', 'à valider', 'besoin de précisions'];
+  const reste = noms.filter((n) => !retirees.includes(n));
+  return fin ? reste : [...reste, 'en cours'];
+}
 function noter([depot, numero, etape]) {
   const base = `repos/${depot}/issues/${numero}`;
   const i = gh(base);
   const fin = etape === 'fin';
-  const noms = i.labels.map((l) => l.name).filter((n) => n !== 'en cours');
-  gh(base, 'PATCH', { body: corpsAvec(i.body, fin ? null : etape, Date.now()), labels: fin ? noms : [...noms, 'en cours'] });
+  gh(base, 'PATCH', { body: corpsAvec(i.body, fin ? null : etape, Date.now()), labels: etiquettes(i.labels.map((l) => l.name), fin) });
   console.log(`${depot}#${numero} : ${fin ? 'terminé' : etape}`);
 }
 
